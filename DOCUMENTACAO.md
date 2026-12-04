@@ -17,6 +17,13 @@ O objetivo do trabalho foi aplicar transparência, inspeção e adaptação do S
 
 ## 2. Como executar
 
+### Links de produção
+
+O projeto também está publicado nos seguintes endereços:
+
+- **Página principal e atividades:** https://ifpi-engenharia.poderdigital.xyz/
+- **Aplicativo final:** https://ifpi-engenharia.poderdigital.xyz/index2.html
+
 ### Abrir diretamente
 
 É possível abrir `index.html` ou `index2.html` pelo navegador. A página principal também possui o botão **Versão final**, que leva para `index2.html`.

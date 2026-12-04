@@ -36,6 +36,11 @@ Para acessar diretamente a versão final:
 http://localhost:8765/index2.html
 ```
 
+## Versão em produção
+
+- Página principal: https://ifpi-engenharia.poderdigital.xyz/
+- Aplicativo final: https://ifpi-engenharia.poderdigital.xyz/index2.html
+
 ## Acesso demonstrativo
 
 ```text
