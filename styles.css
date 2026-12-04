@@ -1,0 +1,1164 @@
+:root {
+  color-scheme: light;
+  --ifpi-green: #006b3b;
+  --ifpi-deep-green: #00552f;
+  --bs-primary: var(--ifpi-green);
+  --bs-primary-rgb: 0, 107, 59;
+  --bs-success: var(--ifpi-green);
+  --bs-success-rgb: 0, 107, 59;
+  --bs-link-color: var(--ifpi-green);
+  --bs-link-hover-color: var(--ifpi-deep-green);
+}
+
+body {
+  background: #f8f9fa;
+  color: #212529;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.page-heading {
+  padding: 1.25rem 0;
+}
+
+.activity-navigation {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 1020;
+  padding-top: 0.5rem;
+  background: #f8f9fa;
+}
+
+.activity-navigation .nav-link {
+  color: #495057;
+}
+
+.activity-navigation .nav {
+  overflow-y: hidden;
+}
+
+.activity-navigation .nav-link.active {
+  color: var(--ifpi-green);
+  font-weight: 600;
+}
+
+.card {
+  border-color: #dee2e6;
+}
+
+.answer-message {
+  color: #212529;
+}
+
+.answer-message p:last-child {
+  margin-bottom: 0;
+}
+
+.prototype-device {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 15rem;
+  height: min(27rem, 75vh);
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid #d5ddd8;
+  border-radius: 1rem;
+  background: #fff;
+  color: #21382b;
+  box-shadow: 0 0.5rem 1.25rem rgba(20, 45, 31, 0.12);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.prototype-device.has-modal {
+  position: relative;
+}
+
+.phone-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: rgba(20, 45, 31, 0.28);
+}
+
+.phone-modal[hidden] {
+  display: none;
+}
+
+.phone-modal-box {
+  width: 100%;
+  padding: 0.9rem 0.8rem 0.8rem;
+  border-radius: 1rem 1rem 0 0;
+  background: #fff;
+  box-shadow: 0 -0.25rem 1rem rgba(0, 0, 0, 0.15);
+  text-align: left;
+}
+
+.phone-modal-box strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.phone-modal-box p {
+  margin-bottom: 0.75rem;
+  font-size: 0.78rem;
+}
+
+.phone-modal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.phone-modal-actions .btn {
+  flex: 1;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.phone-modal-actions .btn-primary {
+  border-color: #006b3c;
+  background: #006b3c;
+}
+
+.reservation-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.25rem;
+  padding: 0.2rem 0.7rem 0.1rem;
+  color: #17231b;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.reservation-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.reservation-status-icons svg {
+  width: 0.75rem;
+  height: 0.55rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.reservation-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 2.8rem;
+  padding: 0.25rem 0.45rem;
+  background: #fff;
+}
+
+.reservation-institution {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.reservation-institution img {
+  width: 1.25rem;
+  height: 1.65rem;
+  object-fit: contain;
+}
+
+.reservation-institution span,
+.reservation-institution strong,
+.reservation-institution small {
+  display: block;
+}
+
+.reservation-institution strong {
+  color: #174f32;
+  font-size: 0.46rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.reservation-institution small {
+  color: #315b42;
+  font-size: 0.48rem;
+  line-height: 1.1;
+}
+
+.reservation-slogan {
+  color: #4b6a58;
+  font-size: 0.43rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.reservation-menu {
+  display: grid;
+  width: 1.35rem;
+  height: 1.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-left: 1px solid #e2e8e4;
+  color: var(--ifpi-green);
+}
+
+.reservation-menu svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.reservation-ribbon {
+  position: relative;
+  height: 0.8rem;
+  margin-top: -0.05rem;
+  background: #08743e;
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 66% 100%, 0 65%);
+}
+
+.reservation-ribbon::after {
+  position: absolute;
+  right: 0;
+  bottom: 0.05rem;
+  left: 0;
+  height: 0.15rem;
+  background: #df252d;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 66% 100%, 0 50%);
+  content: "";
+}
+
+.reservation-screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 0.45rem 0.1rem;
+}
+
+.reservation-hero {
+  display: flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.45rem;
+  background: linear-gradient(110deg, #064c2a, #00723b);
+  box-shadow: 0 0.15rem 0.35rem rgba(0, 63, 31, 0.2);
+  color: #fff;
+}
+
+.reservation-hero > svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.reservation-hero span,
+.reservation-hero strong,
+.reservation-hero small {
+  display: block;
+}
+
+.reservation-hero strong {
+  font-size: 0.72rem;
+  line-height: 1.15;
+}
+
+.reservation-hero small {
+  margin-top: 0.1rem;
+  font-size: 0.5rem;
+  line-height: 1.2;
+}
+
+.reservation-form {
+  padding: 0.55rem 0.5rem 0.35rem;
+}
+
+.reservation-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.15rem;
+  color: #24553a;
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.reservation-label svg {
+  width: 0.78rem;
+  height: 0.78rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #147543;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.reservation-select {
+  min-height: 1.7rem;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 1.7rem 0.2rem 0.45rem;
+  border-color: #cfd8d1;
+  border-radius: 0.4rem;
+  color: #263a2d;
+  font-size: 0.62rem;
+}
+
+.reservation-submit {
+  display: flex;
+  width: 100%;
+  min-height: 1.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.2rem;
+  border-color: var(--ifpi-green);
+  border-radius: 0.4rem;
+  background: var(--ifpi-green);
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.reservation-submit[hidden] {
+  display: none;
+}
+
+.reservation-submit.btn-outline-primary {
+  color: #fff;
+}
+
+.reservation-submit.btn-danger {
+  border-color: #b02a37;
+  background: #df252d;
+}
+
+.reservation-submit.btn-outline-secondary {
+  border-color: #6c757d;
+  background: transparent;
+  color: #495057;
+}
+
+.cancel-card {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cfd8d1;
+  border-left: 0.25rem solid var(--ifpi-green);
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+.cancel-card-title {
+  color: #174f32;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.cancel-card-owner {
+  color: #4b6a58;
+  font-size: 0.58rem;
+}
+
+.cancel-card-badge {
+  justify-self: start;
+  padding: 0.1rem 0.45rem;
+  border-radius: 1rem;
+  background: #d9f0e1;
+  color: #146c43;
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.cancel-card[data-state="cancelada"],
+.cancel-card[data-state="ocupada"] {
+  border-left-color: #df252d;
+}
+
+.cancel-card[data-state="cancelada"] .cancel-card-badge,
+.cancel-card[data-state="ocupada"] .cancel-card-badge {
+  background: #f8d7da;
+  color: #b02a37;
+}
+
+.prototype-device .btn {
+  --bs-btn-focus-shadow-rgb: 0, 107, 60;
+}
+
+.prototype-device .reservation-submit:hover,
+.prototype-device .reservation-submit:focus-visible,
+.prototype-device .reservation-submit:active,
+.prototype-device .phone-modal-actions .btn-primary:hover,
+.prototype-device .phone-modal-actions .btn-primary:focus-visible,
+.prototype-device .phone-modal-actions .btn-primary:active {
+  border-color: var(--ifpi-deep-green);
+  background: var(--ifpi-deep-green);
+  color: #fff;
+}
+
+.prototype-device .reservation-submit.btn-danger:hover,
+.prototype-device .reservation-submit.btn-danger:focus-visible,
+.prototype-device .reservation-submit.btn-danger:active {
+  border-color: #8f1d24;
+  background: #b02a37;
+}
+
+.prototype-device .btn-outline-secondary:hover,
+.prototype-device .btn-outline-secondary:focus-visible,
+.prototype-device .btn-outline-secondary:active {
+  border-color: #6c757d;
+  background: #e9ecef;
+  color: #212529;
+}
+
+.reservation-submit svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.reservation-bottom-nav {
+  position: relative;
+  display: grid;
+  min-height: 2.8rem;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0.45rem 0.25rem 0.35rem;
+  border-top: 0.15rem solid #df252d;
+  background: var(--ifpi-deep-green);
+  color: #fff;
+}
+
+.reservation-bottom-nav span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.48rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.reservation-bottom-nav span + span {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.reservation-bottom-nav svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.prototype-response {
+  position: relative;
+  display: flex;
+  min-height: 3.2rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0.45rem 0.2rem 0.45rem 1.45rem;
+  border: 0;
+  border-top: 1px solid #e1e6e2;
+  border-radius: 0;
+  background: #fff;
+  color: #415248;
+  font-size: 0.55rem;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.prototype-response::before {
+  position: absolute;
+  top: 50%;
+  left: 0.15rem;
+  display: grid;
+  width: 0.95rem;
+  height: 0.95rem;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 1.5px solid #147543;
+  border-radius: 50%;
+  color: #147543;
+  content: "i";
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.prototype-response-title {
+  color: #245d3c;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.prototype-response-message {
+  display: block;
+}
+
+.prototype-response.success {
+  color: #17613a;
+}
+
+.prototype-response.success::before {
+  border-color: #147543;
+  background: #e6f4eb;
+  content: "✓";
+}
+
+.prototype-response.success .prototype-response-title {
+  color: #147543;
+}
+
+.prototype-response.warning {
+  color: #725b18;
+}
+
+.prototype-response.warning::before {
+  border-color: #b98513;
+  background: #fff5d8;
+  color: #8a6410;
+  content: "!";
+}
+
+.prototype-response.warning .prototype-response-title {
+  color: #8a6410;
+}
+
+.prototype-response[hidden] {
+  display: none !important;
+}
+
+.backlog-header {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+#product-backlog-list .list-group-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.backlog-item-content {
+  flex: 1;
+}
+
+.backlog-item-content p {
+  margin-bottom: 0;
+}
+
+.backlog-item-controls {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.priority-drop {
+  min-height: 5.5rem;
+  padding: 0.5rem;
+  border: 1px dashed #adb5bd;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+
+.priority-item {
+  padding: 0.75rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  background: #f8f9fa;
+}
+
+.priority-item p {
+  margin: 0.25rem 0 0;
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+.priority-control {
+  flex: 1 1 12rem;
+  max-width: 18rem;
+}
+
+.priority-control .form-label {
+  color: #495057;
+}
+
+.flow-step {
+  min-height: 8rem;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  background: #fff;
+}
+
+#flow-stage .flow-step {
+  min-height: 6.5rem;
+  padding: 0.75rem;
+}
+
+#flow-stage .flow-step h3 {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+}
+
+#flow-stage .flow-step p {
+  font-size: 0.78rem;
+}
+
+.flow-step.is-active {
+  border-color: var(--ifpi-green);
+  box-shadow: 0 0 0 0.2rem rgba(0, 107, 59, 0.12);
+  animation: demo-step-highlight 0.45s ease-out;
+}
+
+.demo-phone[data-demo-feature="reminder"] .reservation-hero {
+  background: linear-gradient(110deg, #074d75, #0d6ea8);
+}
+
+.demo-phone[data-demo-feature="colors"] .reservation-hero {
+  background: linear-gradient(110deg, #51357d, #8452b5);
+}
+
+/* A personalização de cores deve atingir o tema inteiro da tela, não apenas o título. */
+.demo-phone[data-demo-feature="colors"] .reservation-brand,
+.demo-phone[data-demo-feature="colors"] .reservation-screen {
+  background: #f7f8fb;
+}
+
+.demo-phone[data-demo-feature="colors"] .reservation-ribbon {
+  background: var(--demo-theme-main, #006b3b);
+}
+
+.demo-phone[data-demo-feature="colors"] .reservation-ribbon::after {
+  background: var(--demo-theme-detail, #df252d);
+}
+
+.demo-phone[data-demo-feature="colors"] .reservation-menu,
+.demo-phone[data-demo-feature="colors"] .reservation-label,
+.demo-phone[data-demo-feature="colors"] .cancel-card-title,
+.demo-phone[data-demo-feature="colors"] .prototype-response-title {
+  color: var(--demo-theme-main, #006b3b);
+}
+
+.demo-phone[data-demo-feature="colors"] .reservation-label svg,
+.demo-phone[data-demo-feature="colors"] .prototype-response::before {
+  stroke: var(--demo-theme-main, #006b3b);
+}
+
+.demo-phone[data-demo-feature="colors"] .cancel-card {
+  border-color: var(--demo-theme-soft, #cfe7d8);
+  border-left-color: var(--demo-theme-main, #006b3b);
+  background: #fff;
+}
+
+.demo-phone[data-demo-feature="colors"] .cancel-card-badge {
+  background: var(--demo-theme-soft, #d9f0e1);
+  color: var(--demo-theme-main, #006b3b);
+}
+
+.demo-phone[data-demo-feature="colors"] .prototype-response {
+  background: #fff;
+}
+
+.demo-phone[data-demo-feature="colors"] .reservation-bottom-nav {
+  border-top-color: var(--demo-theme-detail, #df252d);
+  background: var(--demo-theme-deep, #00552f);
+}
+
+.demo-phone[data-demo-feature="colors"] .reservation-submit {
+  border-color: var(--demo-theme-main, #006b3b);
+  background: var(--demo-theme-main, #006b3b);
+}
+
+.demo-phone[data-demo-feature="colors"][data-demo-color="green"] {
+  --demo-theme-main: #006b3b;
+  --demo-theme-deep: #00552f;
+  --demo-theme-soft: #d9f0e1;
+  --demo-theme-detail: #df252d;
+  background: #f2faf5;
+}
+
+.demo-phone[data-demo-feature="colors"][data-demo-color="blue"] {
+  --demo-theme-main: #0d6ea8;
+  --demo-theme-deep: #074d75;
+  --demo-theme-soft: #d9edf7;
+  --demo-theme-detail: #f0ad4e;
+  background: #eef7fc;
+}
+
+.demo-phone[data-demo-feature="colors"][data-demo-color="purple"] {
+  --demo-theme-main: #8452b5;
+  --demo-theme-deep: #51357d;
+  --demo-theme-soft: #eadff5;
+  --demo-theme-detail: #e7a23b;
+  background: #f7f1fb;
+}
+
+.demo-color-options {
+  padding: 0.35rem;
+  border: 1px solid #d7e3db;
+  border-radius: 0.4rem;
+  background: #f8faf9;
+}
+
+.demo-color-choice {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.demo-color-choice-green {
+  background: #006b3b;
+}
+
+.demo-color-choice-blue {
+  background: #0d6ea8;
+}
+
+.demo-color-choice-purple {
+  background: #8452b5;
+}
+
+.demo-color-choice.is-selected,
+.demo-color-choice:focus-visible {
+  border-color: #212529;
+  box-shadow: 0 0 0 0.15rem rgba(33, 37, 41, 0.2);
+  outline: none;
+}
+
+.demo-phone[data-demo-color="green"] .reservation-hero {
+  background: linear-gradient(110deg, #064c2a, #00723b);
+}
+
+.demo-phone[data-demo-color="blue"] .reservation-hero {
+  background: linear-gradient(110deg, #074d75, #0d6ea8);
+}
+
+.demo-phone[data-demo-color="purple"] .reservation-hero {
+  background: linear-gradient(110deg, #51357d, #8452b5);
+}
+
+@keyframes demo-step-highlight {
+  from {
+    transform: translateY(0.25rem);
+    opacity: 0.65;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.flow-step-number {
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+.flow-step h3 {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+.flow-step p {
+  margin-bottom: 0;
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+.two-screen-grid > .col-6 {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.two-screen-grid .prototype-device {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 9 / 16;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+
+.two-screen-grid .prototype-device .login-screen,
+.two-screen-grid .prototype-device .reservation-screen {
+  min-height: 0;
+}
+
+.activity-five-test-screen {
+  display: flex;
+  width: 100%;
+  max-width: 13rem;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid #cfd8d1;
+  border-radius: 1rem;
+  background: #fff;
+  color: #21382b;
+  box-shadow: 0 0.35rem 0.9rem rgba(20, 45, 31, 0.12);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.test-phone-status {
+  padding: 0.3rem 0.55rem 0.15rem;
+  background: #fff;
+  color: #17231b;
+  font-size: 0.52rem;
+  font-weight: 700;
+}
+
+.test-phone-hero {
+  display: flex;
+  padding: 0.55rem 0.65rem;
+  flex-direction: column;
+  background: linear-gradient(110deg, #064c2a, #00723b);
+  color: #fff;
+}
+
+.test-phone-hero strong {
+  font-size: 0.75rem;
+}
+
+.test-phone-hero small {
+  margin-top: 0.1rem;
+  font-size: 0.52rem;
+}
+
+.test-phone-content {
+  display: flex;
+  flex: 1;
+  padding: 0.65rem;
+  flex-direction: column;
+  background: #f8faf9;
+}
+
+.test-phone-content .cancel-card {
+  flex: 0 0 auto;
+}
+
+.test-phone-content .prototype-response {
+  min-height: 3rem;
+  margin-top: auto !important;
+  font-size: 0.55rem;
+}
+
+.test-phone-content .reservation-submit {
+  min-height: 1.8rem;
+  font-size: 0.6rem;
+}
+
+.test-phone-nav {
+  padding: 0.55rem 0.2rem;
+  border-top: 0.15rem solid #df252d;
+  background: #00552f;
+  color: #fff;
+  font-size: 0.52rem;
+  text-align: center;
+}
+
+#save-status {
+  min-height: 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+  .navbar-text {
+    font-size: 0.75rem;
+  }
+
+  .activity-navigation {
+    top: 3.25rem;
+  }
+
+  .activity-navigation .nav-link {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .priority-item {
+    font-size: 0.875rem;
+  }
+}
+
+/* Mantém apenas a aba ativa no fluxo da página. */
+.tab-pane:not(.active) {
+  display: none !important;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+
+/* Marca do site alinhada ao favicon oficial do IFPI. */
+.site-brand-logo {
+  width: 1.65rem;
+  height: 2rem;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* Tela de login simulada antes do acesso ao protótipo. */
+.login-screen,
+.reservation-screen[hidden] {
+  display: none !important;
+}
+
+.login-screen:not([hidden]) {
+  display: flex !important;
+  flex: 1;
+  justify-content: center;
+  min-height: 12.5rem;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0.75rem 0.55rem 0.45rem;
+  background: #fff;
+}
+
+.login-mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto 0.25rem;
+  place-items: center;
+}
+
+.login-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-title {
+  color: #174f32;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.login-subtitle {
+  margin: 0.1rem 0 0.45rem;
+  color: #4b6a58;
+  font-size: 0.48rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.login-screen .reservation-label {
+  margin-top: 0.2rem;
+}
+
+.login-input {
+  min-height: 1.65rem;
+  padding: 0.2rem 0.45rem;
+  border-color: #cbd9d0;
+  border-radius: 0.4rem;
+  font-size: 0.55rem;
+}
+
+.login-submit {
+  display: flex;
+  min-height: 1.65rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.55rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+
+.login-submit svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.login-feedback {
+  min-height: 0.65rem;
+  margin-top: 0.25rem;
+  color: #6b7b70;
+  font-size: 0.43rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.login-feedback.error {
+  color: #b42318;
+}
+
+/* ===== Atividade 05 · Telas pareadas "Minhas reservas" e "Consultar horários" ===== */
+.pair-screen {
+  border: 1px solid #d7e3db;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: #f8faf9;
+  height: 100%;
+}
+
+.pair-screen-title {
+  font-size: 0.95rem;
+  color: #174f32;
+  margin-bottom: 0.35rem;
+}
+
+.pair-screen-state {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2d3a33;
+}
+
+/* ===== Atividades 06 a 10 · Linha do tempo da Sprint ===== */
+.sprint-timeline {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.sprint-day {
+  flex: 1 0 6.5rem;
+  border: 1px solid #d7e3db;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.5rem;
+  background: #f8faf9;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.sprint-day strong {
+  display: block;
+  color: #174f32;
+  margin-bottom: 0.3rem;
+}
+
+.sprint-day-highlight {
+  border-color: #0d6efd;
+  background: #eef5ff;
+}
+
+.sprint-event {
+  display: block;
+  color: #4b6a58;
+  font-size: 0.72rem;
+}
+
+/* ===== Atividades 11 e 12 · Fichas de história ===== */
+.story-card {
+  border: 1px solid #d7e3db;
+  border-left: 4px solid #174f32;
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem;
+  background: #f8faf9;
+}
+
+.story-id {
+  font-size: 0.95rem;
+  color: #174f32;
+  margin-bottom: 0.5rem;
+}
+
+.story-field {
+  font-size: 0.875rem;
+  margin-bottom: 0.35rem;
+}
+
+.story-field strong {
+  color: #2d3a33;
+}
+
+/* Versão para impressão/entrega: revela todas as atividades em sequência. */
+@media print {
+  @page {
+    margin: 1.2cm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 10pt;
+  }
+
+  .topbar,
+  .activity-navigation,
+  footer,
+  .btn,
+  input,
+  select,
+  .login-screen,
+  .reservation-bottom-nav,
+  .phone-modal {
+    display: none !important;
+  }
+
+  .prototype-device .reservation-screen[hidden] {
+    display: flex !important;
+  }
+
+  .tab-pane:not(.active) {
+    display: block !important;
+  }
+
+  .tab-pane {
+    page-break-before: always;
+  }
+
+  .tab-pane:first-child {
+    page-break-before: auto;
+  }
+
+  .card,
+  .story-card,
+  .answer-message,
+  .prototype-device {
+    box-shadow: none !important;
+  }
+
+  .card,
+  .story-card {
+    break-inside: avoid;
+  }
+
+  .prototype-device {
+    max-height: 27rem;
+  }
+}

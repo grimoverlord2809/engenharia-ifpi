@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#087c49" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Biblioteca IFPI — consulta e gerenciamento de reservas de salas." />
+    <title>Biblioteca IFPI | Reservas de salas</title>
+    <link rel="icon" href="logo-ifpi.svg" type="image/svg+xml" />
+    <style>
+      :root { --green:#087c49; --deep:#045a34; --soft:#e7f5ed; --ink:#173328; --muted:#66766d; --line:#dce8e1; --bg:#f4f8f5; --warning:#a96800; --warning-bg:#fff5dc; --danger:#b63d3d; --danger-bg:#fff0f0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+      * { box-sizing:border-box; }
+      body { margin:0; min-width:320px; background:var(--bg); }
+      button,input,select { font:inherit; }
+      button { cursor:pointer; }
+      button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #9ed9bc; outline-offset:2px; }
+      [hidden] { display:none !important; }
+
+      .login-page { min-height:100vh; display:grid; place-items:center; padding:1rem; background:linear-gradient(145deg,#f8fcf9,#e4f3e9); }
+      .login-card { width:min(100%,410px); padding:2rem; border:1px solid var(--line); border-radius:22px; background:#fff; box-shadow:0 20px 60px #0d452a1f; }
+      .login-brand { display:flex; align-items:center; gap:.7rem; margin-bottom:1.6rem; }
+      .login-brand img { width:48px; height:58px; object-fit:contain; }
+      .login-brand strong { display:block; color:var(--deep); font-size:1.1rem; }
+      .login-brand span { display:block; margin-top:.15rem; color:var(--muted); font-size:.75rem; }
+      h1,h2,h3,p { margin-top:0; }
+      .login-card h1 { margin-bottom:.4rem; font-size:1.55rem; }
+      .login-card > p { margin-bottom:1.35rem; color:var(--muted); font-size:.85rem; line-height:1.5; }
+      .field { display:grid; gap:.35rem; margin-bottom:.9rem; }
+      .field label { font-size:.78rem; font-weight:750; }
+      input,select { width:100%; min-height:42px; padding:.6rem .75rem; border:1px solid #cadcd1; border-radius:9px; color:var(--ink); background:#fff; }
+      .login-feedback { min-height:1.2rem; margin:.75rem 0 0; color:var(--danger); font-size:.78rem; text-align:center; }
+      .login-help { display:block; margin-top:.8rem; color:var(--muted); font-size:.7rem; text-align:center; }
+
+      .app { width:min(100%,980px); min-height:100vh; margin:0 auto; background:#fff; box-shadow:0 0 35px #123c2610; }
+      .app-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem clamp(1rem,4vw,2rem); border-bottom:1px solid var(--line); background:#fff; }
+      .brand { display:flex; align-items:center; gap:.55rem; }
+      .brand img { width:29px; height:38px; object-fit:contain; }
+      .brand strong { display:block; color:var(--deep); font-size:.9rem; }
+      .brand span { display:block; margin-top:.1rem; color:var(--muted); font-size:.65rem; }
+      .header-actions { display:flex; align-items:center; gap:.65rem; }
+      .icon-button { position:relative; display:grid; width:36px; height:36px; place-items:center; border:1px solid var(--line); border-radius:9px; color:var(--deep); background:#fff; }
+       .dot { position:absolute; top:6px; right:6px; width:6px; height:6px; border:1px solid #fff; border-radius:50%; background:#db5151; }
+       .notification-count { position:absolute; top:-4px; right:-4px; display:grid; min-width:18px; height:18px; padding:0 .25rem; place-items:center; border:2px solid #fff; border-radius:999px; color:#fff; background:#db5151; font-size:.58rem; font-weight:850; line-height:1; }
+      .avatar { display:grid; width:34px; height:34px; place-items:center; border-radius:50%; color:#fff; background:var(--green); font-size:.72rem; font-weight:800; }
+      .main { padding:clamp(1.1rem,4vw,2.4rem); background:var(--bg); }
+      .welcome { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.35rem; border-radius:15px; color:#fff; background:linear-gradient(120deg,#087c49,#15945d); }
+      .welcome .eyebrow { color:#c9f0d8; }
+      .welcome h1 { margin-bottom:.3rem; font-size:clamp(1.35rem,3vw,1.8rem); }
+      .welcome p:last-child { margin:0; color:#d9f3e4; font-size:.82rem; }
+      .welcome-mark { display:grid; width:55px; height:55px; place-items:center; border:1px solid #ffffff55; border-radius:50%; font-size:1.5rem; }
+      .eyebrow { margin:0 0 .35rem; color:var(--green); font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+      .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin:1rem 0 1.3rem; }
+      .stat { padding:1rem; border:1px solid var(--line); border-radius:12px; background:#fff; }
+      .stat span,.stat small { display:block; color:var(--muted); font-size:.7rem; }
+      .stat strong { display:block; margin:.25rem 0; font-size:1.25rem; }
+      .section-title { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:1.25rem 0 .7rem; }
+      .section-title h2 { margin:0; font-size:1rem; }
+      .section-title button { border:0; color:var(--green); background:transparent; font-size:.75rem; font-weight:750; }
+      .shortcuts { display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem; }
+      .shortcut { min-height:94px; padding:.8rem; border:1px solid var(--line); border-radius:12px; color:var(--ink); background:#fff; text-align:left; }
+      .shortcut:hover { border-color:#91c8a9; background:#fbfffc; }
+      .shortcut-icon { display:grid; width:30px; height:30px; margin-bottom:.5rem; place-items:center; border-radius:8px; color:var(--deep); background:var(--soft); }
+      .shortcut strong,.shortcut span { display:block; }
+      .shortcut strong { font-size:.75rem; }
+      .shortcut span { margin-top:.2rem; color:var(--muted); font-size:.65rem; line-height:1.3; }
+      .reservation { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.1rem; border:1px solid var(--line); border-radius:12px; background:#fff; }
+      .reservation-main { display:flex; align-items:center; gap:.75rem; }
+      .calendar { display:grid; width:39px; height:39px; place-items:center; border-radius:10px; color:var(--deep); background:var(--soft); }
+      .reservation strong,.reservation small { display:block; }
+      .reservation strong { font-size:.82rem; }
+      .reservation small { margin-top:.2rem; color:var(--muted); font-size:.69rem; }
+      .badge { display:inline-flex; width:max-content; padding:.28rem .5rem; border-radius:999px; font-size:.65rem; font-weight:800; }
+      .green { color:var(--deep); background:var(--soft); }
+      .gray { color:#64736c; background:#eef2ef; }
+      .red { color:var(--danger); background:var(--danger-bg); }
+      .yellow { color:var(--warning); background:var(--warning-bg); }
+      .button { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; min-height:40px; padding:.6rem .9rem; border:1px solid transparent; border-radius:8px; font-size:.77rem; font-weight:750; }
+      .primary { color:#fff; background:var(--green); }
+      .primary:hover { background:var(--deep); }
+      .secondary { border-color:#c9dbd0; color:var(--deep); background:#fff; }
+      .secondary:hover { background:var(--soft); }
+      .danger { color:#fff; background:var(--danger); }
+      .warning { color:#fff; background:var(--warning); }
+      .block { width:100%; }
+      .button:disabled { cursor:not-allowed; opacity:.5; }
+      .footer-note { margin:1.6rem 0 .2rem; color:#83928a; font-size:.67rem; text-align:center; }
+
+      .panel-backdrop { position:fixed; inset:0; z-index:10; display:flex; align-items:flex-end; justify-content:center; padding:1rem; background:#102e1d66; }
+      .panel { width:min(100%,620px); max-height:min(90vh,700px); overflow:auto; padding:1.25rem; border-radius:17px 17px 10px 10px; background:#fff; box-shadow:0 -10px 50px #0002; animation:slide .18s ease-out; }
+      @keyframes slide { from { opacity:.2; transform:translateY(25px); } to { opacity:1; transform:none; } }
+      .panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1.1rem; }
+      .panel-head h2 { margin-bottom:.3rem; font-size:1.15rem; }
+      .panel-head p { margin:0; color:var(--muted); font-size:.75rem; }
+      .close { display:grid; width:31px; height:31px; place-items:center; border:1px solid var(--line); border-radius:8px; color:var(--muted); background:#fff; font-size:1.1rem; }
+      .filters { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-bottom:1rem; }
+      .filter label { display:block; margin-bottom:.3rem; color:var(--muted); font-size:.7rem; font-weight:750; }
+      .toggle { display:flex; align-items:center; gap:.45rem; grid-column:1/-1; color:var(--ink); font-size:.75rem; font-weight:700; }
+      .toggle input { width:17px; min-height:17px; accent-color:var(--green); }
+      .panel-title { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:.8rem 0 .65rem; }
+      .panel-title h3 { margin:0; font-size:.85rem; }
+      .slots { display:grid; gap:.55rem; }
+      .slot { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.75rem .85rem; border:1px solid var(--line); border-radius:10px; }
+      .slot strong { font-size:.82rem; }
+      .slot small { display:block; margin-top:.15rem; color:var(--muted); font-size:.68rem; }
+      .empty { padding:1.6rem .8rem; color:var(--muted); text-align:center; }
+      .empty strong { display:block; margin-bottom:.25rem; color:var(--ink); font-size:.82rem; }
+      .reserve-card { padding:1rem; border:1px solid var(--line); border-radius:11px; }
+      .reserve-card-head { display:flex; justify-content:space-between; gap:1rem; margin-bottom:.85rem; }
+      .reserve-card h3 { margin:.45rem 0 .2rem; font-size:1rem; }
+      .reserve-card p { margin:0; color:var(--muted); font-size:.72rem; }
+      .details { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; margin-bottom:.9rem; padding:.7rem; border-radius:9px; background:#f7faf8; }
+      .details label { display:block; margin-bottom:.2rem; color:var(--muted); font-size:.62rem; }
+      .details strong { font-size:.75rem; }
+      .actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+      .notice { margin:0 0 .8rem; padding:.7rem .8rem; border:1px solid #f1d899; border-radius:8px; color:#76500b; background:var(--warning-bg); font-size:.73rem; line-height:1.45; }
+      .success-notice { border-color:#b9dfc6; color:var(--deep); background:var(--soft); }
+      .notifications { border:1px solid var(--line); border-radius:11px; overflow:hidden; }
+      .notification { display:flex; gap:.7rem; padding:.85rem; border-bottom:1px solid var(--line); }
+      .notification:last-child { border-bottom:0; }
+       .notification-icon { display:grid; flex:0 0 auto; width:32px; height:32px; place-items:center; border-radius:50%; color:var(--deep); background:var(--soft); }
+       .notification-error { background:#fff8f8; }
+       .notification-error .notification-icon { color:var(--danger); background:var(--danger-bg); }
+       .notification-error strong { color:var(--danger); }
+      .notification strong { display:block; margin-bottom:.2rem; font-size:.78rem; }
+      .notification p { margin:0 0 .2rem; color:var(--muted); font-size:.7rem; line-height:1.4; }
+      .notification time { color:#8a9b92; font-size:.64rem; }
+      .about { display:grid; grid-template-columns:100px 1fr; gap:1rem; align-items:center; }
+      .about-logo { display:grid; min-height:115px; place-items:center; border-radius:12px; background:var(--soft); }
+      .about-logo img { width:55px; height:75px; object-fit:contain; }
+      .about h3 { margin-bottom:.4rem; font-size:.95rem; }
+      .about p { margin:0; color:var(--muted); font-size:.75rem; line-height:1.5; }
+       .toast { position:fixed; right:1rem; bottom:1rem; z-index:30; max-width:340px; padding:.8rem .9rem; border:1px solid #b9dfc6; border-radius:8px; color:var(--deep); background:#f1fff5; box-shadow:0 8px 30px #0002; font-size:.75rem; }
+       .toast.toast-error { border-color:#e7c16d; color:#805600; background:#fff5dc; }
+
+       @media (max-width:600px) { .stats { grid-template-columns:1fr 1fr 1fr; gap:.4rem; }.stat { padding:.7rem .55rem; }.stat strong { font-size:1rem; }.stat span,.stat small { font-size:.61rem; }.shortcuts { grid-template-columns:1fr 1fr; }.welcome-mark { display:none; }.reservation { align-items:flex-start; flex-direction:column; }.reservation > .button { width:100%; }.about { grid-template-columns:1fr; }.about-logo { min-height:85px; }.panel-backdrop { padding:.55rem; }.panel { padding:1rem; } }
+       @media (max-width:390px) { .stats { grid-template-columns:1fr; }.stats .stat { display:grid; grid-template-columns:1fr auto; align-items:center; }.stats .stat small { grid-column:2; grid-row:1 / span 2; }.filters { grid-template-columns:1fr; }.toggle { grid-column:auto; } }
+
+       /* A interface principal deve parecer uma tela de aplicativo, não um site desktop. */
+       html { min-height:100%; background:#dcebe2; }
+       body { min-height:100%; background:radial-gradient(circle at 50% -10%,#f8fffa 0,#e7f3eb 42%,#dcebe2 100%); }
+       .login-page { position:relative; isolation:isolate; min-height:100svh; padding:1rem; overflow:hidden; background:transparent; }
+       .login-page::before,.login-page::after { position:absolute; z-index:-1; display:block; border-radius:50%; content:""; pointer-events:none; }
+       .login-page::before { width:260px; height:260px; top:-105px; right:-80px; background:#bfe4cc; opacity:.65; }
+       .login-page::after { width:190px; height:190px; bottom:-90px; left:-70px; background:#c9e8d3; opacity:.7; }
+       .login-card { position:relative; width:min(100%,430px); padding:2rem 1.5rem 1.35rem; border:0; border-radius:28px; box-shadow:0 24px 70px #174c3026,0 2px 6px #174c3010; }
+       .login-brand { gap:.8rem; margin-bottom:2.1rem; }
+       .login-brand img { width:46px; height:52px; padding:.45rem; border-radius:14px; background:var(--soft); }
+       .login-brand strong { font-size:1rem; }
+       .login-card h1 { margin-bottom:.55rem; font-size:1.75rem; letter-spacing:-.03em; }
+       .login-card > p { max-width:31ch; margin-bottom:1.55rem; line-height:1.55; }
+       .field { gap:.45rem; margin-bottom:1rem; }
+       .field label { color:#3e5549; font-size:.72rem; letter-spacing:.01em; }
+       input,select { min-height:48px; padding:.7rem .85rem; border-color:#cfe0d5; border-radius:12px; background:#fbfefc; }
+       input:focus,select:focus { border-color:#62b887; box-shadow:0 0 0 4px #bde8cc66; outline:0; }
+       .button { min-height:46px; border-radius:12px; }
+       .login-card .primary { box-shadow:0 8px 18px #087c4930; }
+       .login-help { margin-top:1rem; }
+
+       .app { position:relative; width:min(100%,460px); min-height:100svh; margin:0 auto; overflow:hidden; border-radius:0; background:#f7fbf8; box-shadow:0 0 45px #123c2620; }
+       .app-statusbar { display:flex; align-items:center; justify-content:space-between; height:25px; padding:0 1.2rem; color:#52675b; background:#fff; font-size:.62rem; font-weight:800; letter-spacing:.02em; }
+       .app-header { position:relative; padding:.8rem 1.15rem .85rem; border-bottom:0; background:#fff; }
+       .app-header::after { position:absolute; right:1.15rem; bottom:0; left:1.15rem; height:1px; background:#edf3ee; content:""; }
+       .brand { gap:.65rem; }
+       .brand img { width:34px; height:40px; padding:.3rem; border-radius:10px; background:var(--soft); }
+       .brand strong { font-size:.9rem; letter-spacing:-.01em; }
+       .brand span { font-size:.62rem; }
+       .header-actions { gap:.55rem; }
+       .icon-button { width:40px; height:40px; border-color:#e0ebe3; border-radius:50%; background:#f7fbf8; font-size:1.1rem; }
+       .avatar { width:36px; height:36px; font-size:.68rem; box-shadow:0 0 0 3px #e4f3e9; }
+       .main { min-height:calc(100svh - 161px); padding:1.15rem 1rem 1.5rem; background:#f7fbf8; }
+       .welcome { min-height:145px; padding:1.25rem 1.2rem; border-radius:22px; background:linear-gradient(135deg,#087c49 0%,#10925a 62%,#1ca967 100%); box-shadow:0 13px 25px #087c4926; }
+       .welcome h1 { font-size:1.55rem; letter-spacing:-.03em; }
+       .welcome p:last-child { font-size:.78rem; }
+       .welcome-mark { width:50px; height:50px; font-size:1.35rem; }
+       .stats { gap:.55rem; margin:1rem 0 1.4rem; }
+       .stat { min-width:0; padding:.85rem .7rem; border:0; border-radius:15px; box-shadow:0 3px 12px #164c2b0d; }
+       .stat span,.stat small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.62rem; }
+       .stat strong { margin:.3rem 0 .2rem; color:var(--deep); font-size:1.12rem; }
+       .section-title { margin:1.25rem 0 .7rem; }
+       .section-title h2 { font-size:1rem; letter-spacing:-.01em; }
+       .section-title button { padding:.25rem; }
+       .shortcuts { gap:.6rem; }
+       .shortcut { min-height:104px; padding:.85rem .75rem; border:0; border-radius:16px; box-shadow:0 3px 12px #164c2b0d; }
+       .shortcut:active { transform:scale(.98); }
+       .shortcut-icon { width:34px; height:34px; margin-bottom:.6rem; border-radius:11px; font-size:1rem; }
+       .shortcut strong { font-size:.74rem; }
+       .shortcut span { font-size:.63rem; }
+       .reservation { align-items:flex-start; flex-direction:column; gap:.75rem; padding:1rem; border:0; border-radius:16px; box-shadow:0 3px 12px #164c2b0d; }
+       .reservation-main { width:100%; }
+       .reservation > .badge { margin-left:3.1rem; margin-top:-.1rem; }
+       .footer-note { margin:1.5rem 0 .2rem; }
+       .bottom-nav { position:sticky; bottom:0; z-index:5; display:grid; grid-template-columns:repeat(4,1fr); min-height:70px; padding:.45rem .45rem calc(.45rem + env(safe-area-inset-bottom)); border-top:1px solid #e4eee7; background:#fffffff2; box-shadow:0 -8px 24px #164c2b0b; backdrop-filter:blur(14px); }
+       .bottom-nav-item { display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.22rem; min-width:0; padding:.35rem .15rem; border:0; border-radius:12px; color:#84958b; background:transparent; font-size:.6rem; font-weight:750; }
+       .bottom-nav-item .nav-icon { display:grid; width:27px; height:27px; place-items:center; border-radius:9px; font-size:1rem; }
+       .bottom-nav-item:hover,.bottom-nav-item:focus-visible { color:var(--green); background:var(--soft); outline:0; }
+       .bottom-nav-item.active { color:var(--green); }
+       .bottom-nav-item.active .nav-icon { background:var(--soft); }
+       .ui-icon { display:block; width:1.15em; height:1.15em; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:2; }
+       .app-statusbar .ui-icon { width:13px; height:13px; stroke-width:1.8; }
+       .device-status { display:flex; align-items:center; gap:.45rem; }
+       .battery-status { display:inline-flex; align-items:center; gap:.18rem; color:#52675b; }
+       .battery-icon { width:16px !important; height:12px !important; }
+       .battery-label { min-width:1.55rem; font-size:.55rem; font-weight:800; text-align:right; }
+       .battery-status.is-low { color:var(--danger); }
+       .battery-status.is-charging { color:var(--green); }
+       .shortcut-icon .ui-icon { width:18px; height:18px; }
+       .nav-icon .ui-icon { width:17px; height:17px; }
+       .welcome-mark .ui-icon { width:22px; height:22px; stroke-width:1.8; }
+       .panel-backdrop { align-items:flex-end; padding:0; background:#102e1d70; }
+       .panel { width:min(100%,460px); max-height:min(88svh,700px); padding:1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom)); border-radius:24px 24px 0 0; }
+       .panel::before { display:block; width:42px; height:4px; margin:-.5rem auto 1rem; border-radius:999px; background:#dce8e1; content:""; }
+       .toast { right:max(1rem,calc((100vw - 460px) / 2 + 1rem)); bottom:calc(80px + env(safe-area-inset-bottom)); left:max(1rem,calc((100vw - 460px) / 2 + 1rem)); max-width:none; border-radius:14px; box-shadow:0 10px 28px #164c2b24; }
+       @media (min-width:461px) { .app { min-height:calc(100svh - 2rem); margin:1rem auto; border-radius:28px; } .login-page { min-height:100svh; } }
+       @media (min-width:461px) { .toast { bottom:calc(80px + env(safe-area-inset-bottom) + 1rem); } }
+       @media (max-width:390px) { .main { padding-inline:.8rem; }.bottom-nav-item { font-size:.56rem; }.stat span,.stat small { font-size:.57rem; } }
+    </style>
+  </head>
+  <body>
+    <section class="login-page" id="login-screen" aria-label="Tela de login">
+      <form class="login-card" id="login-form">
+        <div class="login-brand"><img src="logo-ifpi.svg" alt="IFPI" /><div><strong>Biblioteca IFPI</strong><span>Instituto Federal do Piauí</span></div></div>
+        <h1>Bem-vindo!</h1><p>Entre para consultar horários e gerenciar suas reservas de salas.</p>
+        <div class="field"><label for="login-user">Usuário</label><input id="login-user" type="text" value="aluno" autocomplete="username" required /></div>
+        <div class="field"><label for="login-password">Senha</label><input id="login-password" type="password" value="ifpi123" autocomplete="current-password" required /></div>
+        <button class="button primary block" type="submit">Entrar na biblioteca</button>
+        <p class="login-feedback" id="login-feedback" aria-live="polite"></p><small class="login-help">Acesso demonstrativo: aluno / ifpi123</small>
+      </form>
+    </section>
+
+    <div class="app" id="app" hidden>
+       <div class="app-statusbar"><span id="device-time">09:15</span><span class="device-status"><svg class="ui-icon" viewBox="0 0 24 24" aria-label="Sinal de rede"><path d="M2.5 8.5a14 14 0 0 1 19 0M6 12a9 9 0 0 1 12 0M9.5 15.5a4 4 0 0 1 5 0M12 19h.01"/></svg><span class="battery-status" id="battery-status" role="img" aria-label="Bateria indisponível"><svg class="ui-icon battery-icon" viewBox="0 0 24 16" aria-hidden="true"><rect x="1" y="2" width="19" height="12" rx="2"/><path d="M22 6v4"/><rect id="battery-fill" x="4" y="5" width="13" height="6" rx="1" fill="currentColor" stroke="none"/></svg><span class="battery-label" id="battery-label">--</span></span></span></div>
+       <header class="app-header"><div class="brand"><img src="logo-ifpi.svg" alt="IFPI" /><div><strong>Biblioteca IFPI</strong><span>Reservas de salas</span></div></div><div class="header-actions"><button class="icon-button" id="open-notifications" type="button" aria-label="Abrir notificações"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-count" id="notification-count" aria-label="Notificações novas" hidden>0</span></button><span class="avatar">AL</span></div></header>
+      <main class="main">
+        <section class="welcome"><div><p class="eyebrow">Biblioteca IFPI</p><h1>Olá, aluno!</h1><p>Encontre um horário tranquilo para estudar.</p></div><div class="welcome-mark" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg></div></section>
+         <section class="stats"><div class="stat"><span>Reservas ativas</span><strong id="active-count">0</strong><small>neste período</small></div><div class="stat"><span>Próximo horário</span><strong id="next-time">—</strong><small>consulte uma sala</small></div><div class="stat"><span>Notificações</span><strong id="notification-count-stat">0</strong><small id="notification-summary">nenhum lembrete ativo</small></div></section>
+        <div class="section-title"><h2>Atalhos</h2></div>
+         <section class="shortcuts" aria-label="Atalhos do aplicativo"><button class="shortcut" data-panel="consult" type="button"><span class="shortcut-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><strong>Consultar horários</strong><span>Veja salas livres por data</span></button><button class="shortcut" data-panel="reservations" type="button"><span class="shortcut-icon"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m-3 3h7"/></svg></span><strong>Minhas reservas</strong><span>Gerencie seus horários</span></button><button class="shortcut" data-panel="notifications" type="button"><span class="shortcut-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><strong>Notificações</strong><span>Veja seus lembretes</span></button><button class="shortcut" data-panel="about" type="button"><span class="shortcut-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><strong>Sobre o IFPI</strong><span>Conheça a instituição</span></button></section>
+        <div class="section-title"><h2>Próxima reserva</h2><button data-panel="reservations" type="button">Ver detalhes</button></div>
+          <article class="reservation" id="home-reservation" hidden><div class="reservation-main"><span class="calendar"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m-3 3h7"/></svg></span><div><strong id="home-reservation-title">Sala 1 · 10/11 às 11:00</strong><small>Reserva de aluno · lembrete às 10:30</small></div></div><span class="badge green">Confirmada</span></article>
+          <article class="reservation empty-reservation" id="home-empty-reservation"><div class="reservation-main"><span class="calendar"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><div><strong>Nenhuma reserva ativa</strong><small>Consulte as salas e escolha um horário livre.</small></div></div><button class="button primary" data-panel="consult" type="button">Consultar horários</button></article>
+         <p class="footer-note">Biblioteca IFPI · Educação que transforma</p>
+       </main>
+       <nav class="bottom-nav" aria-label="Navegação principal">
+         <button class="bottom-nav-item active" id="home-nav" type="button"><span class="nav-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg></span><span>Início</span></button>
+         <button class="bottom-nav-item" data-panel="consult" type="button"><span class="nav-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><span>Horários</span></button>
+         <button class="bottom-nav-item" data-panel="reservations" type="button"><span class="nav-icon"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m-3 3h7"/></svg></span><span>Reservas</span></button>
+         <button class="bottom-nav-item" data-panel="notifications" type="button"><span class="nav-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span>Avisos</span></button>
+        </nav>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="panel-backdrop" id="panel-backdrop" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title"><div class="panel-head"><div><h2 id="panel-title"></h2><p id="panel-subtitle"></p></div><button class="close" id="close-panel" type="button" aria-label="Fechar"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="panel-content"></div></section></div>
+
+    <script>
+      (() => {
+        "use strict";
+        const $ = (selector) => document.querySelector(selector);
+         const state = { reservation: { room: "Sala 1", date: "10/11", time: "11:00", active: false }, notifications: [] };
+         const panelInfo = { consult: ["Consultar horários", "Escolha a data e encontre um horário disponível."], reservations: ["Minhas reservas", "Acompanhe e altere suas reservas ativas."], notifications: ["Notificações", "Lembretes e atualizações das suas reservas."], about: ["Sobre o IFPI", "Instituto Federal de Educação, Ciência e Tecnologia do Piauí."] };
+         const availability = {
+           "10/11": {
+             "Sala 1": [{ time: "09:00", free: true }, { time: "10:00", free: false }, { time: "11:00", free: true }, { time: "14:00", free: false }],
+             "Sala 2": [{ time: "09:00", free: false }, { time: "10:00", free: true }, { time: "11:00", free: false }, { time: "14:00", free: true }]
+           },
+           "12/11": {
+             "Sala 1": [{ time: "09:00", free: false }, { time: "10:00", free: false }, { time: "11:00", free: false }, { time: "14:00", free: false }],
+             "Sala 2": [{ time: "09:00", free: true }, { time: "10:00", free: false }, { time: "11:00", free: true }, { time: "14:00", free: false }]
+           }
+         };
+        let panelType = null;
+
+         const toast = (message, tone = "success") => { const node = $("#toast"); node.textContent = message; node.classList.toggle("toast-error", tone === "error"); node.hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => { node.hidden = true; }, 3300); };
+         const updateNotificationUI = () => { const count = state.notifications.length; const badge = $("#notification-count"); badge.textContent = count; badge.hidden = count === 0; $("#notification-count-stat").textContent = count; $("#notification-summary").textContent = count === 0 ? "nenhum lembrete ativo" : `${count} aviso${count === 1 ? "" : "s"} pendente${count === 1 ? "" : "s"}`; };
+         const addNotification = (title, message, type) => { state.notifications.unshift({ title, message, type, time: "Agora" }); updateNotificationUI(); };
+         const setHomeActive = () => { document.querySelectorAll(".bottom-nav-item").forEach((item) => item.classList.remove("active")); $("#home-nav").classList.add("active"); };
+         const updateDeviceTime = () => { const now = new Date(); $("#device-time").textContent = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+         const updateBattery = (battery) => { const level = Math.round(battery.level * 100); const status = $("#battery-status"); const fill = $("#battery-fill"); $("#battery-label").textContent = `${level}%`; fill.setAttribute("width", String(Math.max(1, 13 * battery.level))); status.classList.toggle("is-low", level <= 20); status.classList.toggle("is-charging", battery.charging); status.setAttribute("aria-label", `Bateria em ${level}%${battery.charging ? ", carregando" : ""}`); };
+         const setupDeviceStatus = () => { updateDeviceTime(); window.setInterval(updateDeviceTime, 30000); if (!("getBattery" in navigator)) return; navigator.getBattery().then((battery) => { updateBattery(battery); battery.addEventListener("levelchange", () => updateBattery(battery)); battery.addEventListener("chargingchange", () => updateBattery(battery)); }).catch(() => {}); };
+         setupDeviceStatus();
+        const closePanel = () => { $("#panel-backdrop").hidden = true; panelType = null; };
+        const openPanel = (type) => { panelType = type; $("#panel-title").textContent = panelInfo[type][0]; $("#panel-subtitle").textContent = panelInfo[type][1]; $("#panel-backdrop").hidden = false; renderPanel(); };
+        $("#close-panel").addEventListener("click", closePanel);
+        $("#panel-backdrop").addEventListener("click", (event) => { if (event.target === event.currentTarget) closePanel(); });
+         document.querySelectorAll("[data-panel]").forEach((button) => button.addEventListener("click", () => { if (button.closest(".bottom-nav")) { document.querySelectorAll(".bottom-nav-item").forEach((item) => item.classList.remove("active")); button.classList.add("active"); } openPanel(button.dataset.panel); }));
+          $("#home-nav").addEventListener("click", () => { setHomeActive(); closePanel(); });
+         $("#open-notifications").addEventListener("click", () => openPanel("notifications"));
+
+        const modal = (title, message, confirmText, action, confirmClass = "primary") => {
+          const content = $("#panel-content");
+          content.innerHTML = `<div class="notice">${message}</div><div class="actions"><button class="button secondary" id="modal-back" type="button">Voltar</button><button class="button ${confirmClass}" id="modal-confirm" type="button">${confirmText}</button></div>`;
+          $("#panel-title").textContent = title; $("#panel-subtitle").textContent = "Confirme para continuar.";
+          $("#modal-back").addEventListener("click", renderPanel); $("#modal-confirm").addEventListener("click", () => { action(); });
+        };
+
+        const renderPanel = () => {
+          const content = $("#panel-content");
+          if (panelType === "consult") renderConsult(content);
+          if (panelType === "reservations") renderReservations(content);
+          if (panelType === "notifications") renderNotifications(content);
+          if (panelType === "about") renderAbout(content);
+        };
+
+        const renderConsult = (content) => {
+           content.innerHTML = `<div class="filters"><div class="filter"><label for="date-filter">Data</label><select id="date-filter"><option value="10/11">10/11/2026</option><option value="12/11">12/11/2026</option></select></div><div class="filter"><label for="room-filter">Sala</label><select id="room-filter"><option value="Sala 1">Sala 1</option><option value="Sala 2">Sala 2</option></select></div><label class="toggle"><input id="free-filter" type="checkbox" /> Somente horários livres</label></div><div class="panel-title"><h3 id="consult-room-title">Horários da Sala 1</h3><span class="badge gray" id="slot-summary"></span></div><div class="slots" id="slots"></div>`;
+           const update = () => { const date = $("#date-filter").value; const room = $("#room-filter").value; const onlyFree = $("#free-filter").checked; const all = availability[date][room]; const slots = onlyFree ? all.filter((slot) => slot.free) : all; $("#consult-room-title").textContent = `Horários da ${room}`; $("#slot-summary").textContent = `${date} · ${slots.length} horário${slots.length === 1 ? "" : "s"}`; const list = $("#slots"); list.replaceChildren(); if (!slots.length) { list.innerHTML = `<div class="empty"><strong>Não há horários livres nesta data</strong><span>Desative o filtro ou consulte outra data.</span></div>`; return; } slots.forEach((slot) => { const row = document.createElement("div"); row.className = "slot"; row.innerHTML = `<div><strong>${slot.time}</strong><small>${slot.free ? "Disponível para reserva" : "Este horário já está ocupado"}</small></div>`; if (slot.free) { const button = document.createElement("button"); button.className = "button primary"; button.type = "button"; button.textContent = "Reservar"; button.addEventListener("click", () => modal("Confirmar reserva", `Deseja reservar a ${room} em ${date} às ${slot.time}?`, "Confirmar reserva", () => { state.reservation = { room, date, time:slot.time, active:true }; addNotification("Nova reserva confirmada", `${room} reservada para ${date} às ${slot.time}.`, "reserve"); updateHome(); closePanel(); toast(`Reserva confirmada: ${room} às ${slot.time}.`); })); row.append(button); } else { const button = document.createElement("button"); button.className = "button danger occupied-button"; button.type = "button"; button.textContent = "Ocupado"; button.setAttribute("aria-label", `${room} às ${slot.time} está ocupado`); button.addEventListener("click", () => { addNotification("Horário ocupado", `Não foi possível agendar a ${room} em ${date} às ${slot.time}. Escolha outro horário.`, "warning"); toast(`${room} às ${slot.time} está ocupado.`, "error"); }); row.append(button); } list.append(row); }); };
+          $("#date-filter").addEventListener("change", update); $("#free-filter").addEventListener("change", update); update();
+        };
+
+        const renderReservations = (content) => {
+          if (!state.reservation.active) { content.innerHTML = `<div class="empty"><strong>Você não tem reservas ativas</strong><span>Consulte os horários disponíveis para fazer uma nova reserva.</span><br /><button class="button primary" id="new-reservation" type="button" style="margin-top:.8rem">Consultar horários</button></div>`; $("#new-reservation").addEventListener("click", () => openPanel("consult")); return; }
+           content.innerHTML = `<article class="reserve-card"><div class="reserve-card-head"><div><span class="badge green">Reserva ativa</span><h3>${state.reservation.room}</h3><p>Reserva de aluno</p></div><span class="calendar"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m-3 3h7"/></svg></span></div><div class="details"><div><label>Data</label><strong>${state.reservation.date}/2026</strong></div><div><label>Horário</label><strong>${state.reservation.time}</strong></div><div><label>Lembrete</label><strong>30 min antes</strong></div></div><div class="actions"><button class="button primary" id="reschedule" type="button">Reagendar</button><button class="button secondary" id="cancel-reservation" type="button">Cancelar reserva</button></div><div id="reservation-options" hidden></div></article>`;
+           $("#reschedule").addEventListener("click", () => { $("#reservation-options").hidden = false; const slots = availability[state.reservation.date][state.reservation.room]; const freeTimes = slots.filter((slot) => slot.free && slot.time !== state.reservation.time).map((slot) => slot.time); const occupiedTimes = slots.filter((slot) => !slot.free && slot.time !== state.reservation.time).map((slot) => slot.time); $("#reservation-options").innerHTML = `<div class="notice" style="margin-top:.8rem">Escolha o novo horário. Se o destino estiver ocupado, a reserva original será mantida.</div><div class="actions">${freeTimes.map((time) => `<button class="button secondary" data-reschedule-time="${time}" type="button">Trocar para ${time}</button>`).join("")}${occupiedTimes.map((time) => `<button class="button secondary" data-reschedule-occupied="${time}" type="button">Trocar para ${time}</button>`).join("")}</div>`; freeTimes.forEach((time) => document.querySelector(`[data-reschedule-time="${time}"]`).addEventListener("click", () => confirmReschedule(time, true))); occupiedTimes.forEach((time) => document.querySelector(`[data-reschedule-occupied="${time}"]`).addEventListener("click", () => confirmReschedule(time, false))); });
+           $("#cancel-reservation").addEventListener("click", () => modal("Cancelar reserva?", `Deseja cancelar a reserva da ${state.reservation.room} em ${state.reservation.date} às ${state.reservation.time}?`, "Cancelar reserva", () => { const cancelledTime = state.reservation.time; const cancelledRoom = state.reservation.room; state.reservation.active = false; addNotification("Reserva cancelada", `A reserva da ${cancelledRoom} às ${cancelledTime} foi cancelada e o horário foi liberado.`, "cancel"); updateHome(); closePanel(); setHomeActive(); toast("Reserva cancelada. Você voltou para a tela inicial."); }, "danger"));
+        };
+
+         const confirmReschedule = (time, free) => modal("Confirmar reagendamento", `Deseja trocar a reserva da ${state.reservation.room} das ${state.reservation.time} para as ${time}?`, "Confirmar troca", () => { if (!free) { renderReservations($("#panel-content")); addNotification("Reagendamento não realizado", `As ${time} estão ocupadas. A reserva das ${state.reservation.time} continua ativa.`, "warning"); toast(`As ${time} estão ocupadas. A reserva original continua ativa.`, "error"); return; } const previousTime = state.reservation.time; state.reservation.time = time; addNotification("Reserva reagendada", `A reserva da ${state.reservation.room} foi alterada de ${previousTime} para ${time}.`, "reschedule"); updateHome(); renderReservations($("#panel-content")); toast(`Reserva alterada: ${state.reservation.room}, ${state.reservation.date}, ${time}.`); }, free ? "primary" : "warning");
+         const renderNotifications = (content) => { if (!state.notifications.length) { content.innerHTML = `<div class="empty"><strong>Nenhuma notificação nova</strong><span>Você ainda não possui reservas ou lembretes ativos.</span></div>`; return; } const icon = (type) => type === "cancel" ? `<svg class="ui-icon" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>` : type === "warning" ? `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg>` : `<svg class="ui-icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>`; content.innerHTML = `<div class="notifications">${state.notifications.map((notification) => `<div class="notification ${notification.type === "warning" ? "notification-error" : ""}"><span class="notification-icon">${icon(notification.type)}</span><div><strong>${notification.title}</strong><p>${notification.message}</p><time>${notification.time}</time></div></div>`).join("")}</div>`; };
+        const renderAbout = (content) => { content.innerHTML = `<div class="about"><div class="about-logo"><img src="logo-ifpi.svg" alt="Logo do IFPI" /></div><div><h3>Instituto Federal do Piauí</h3><p>A Biblioteca IFPI ajuda estudantes a consultar salas de estudo e administrar reservas com clareza.</p></div></div>`; };
+         const updateHome = () => { $("#active-count").textContent = state.reservation.active ? "1" : "0"; $("#next-time").textContent = state.reservation.active ? state.reservation.time : "—"; $("#home-reservation").hidden = !state.reservation.active; $("#home-empty-reservation").hidden = state.reservation.active; if (state.reservation.active) $("#home-reservation-title").textContent = `${state.reservation.room} · ${state.reservation.date} às ${state.reservation.time}`; updateNotificationUI(); };
+        $("#login-form").addEventListener("submit", (event) => { event.preventDefault(); if ($("#login-user").value.trim() !== "aluno" || $("#login-password").value !== "ifpi123") { $("#login-feedback").textContent = "Usuário ou senha inválidos. Use aluno / ifpi123."; return; } $("#login-screen").hidden = true; $("#app").hidden = false; updateHome(); });
+      })();
+    </script>
+  </body>
+</html>

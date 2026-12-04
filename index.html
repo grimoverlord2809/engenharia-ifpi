@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Respostas e protótipos das atividades de Scrum da disciplina de Engenharia de Software." />
+    <title>Scrum Lab | Atividades de Engenharia de Software</title>
+    <link rel="icon" href="logo-ifpi.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="logo-ifpi.svg" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navbar bg-white border-bottom topbar">
+      <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <a class="navbar-brand fw-semibold d-inline-flex align-items-center gap-2" href="#inicio"><img class="site-brand-logo" src="logo-ifpi.svg" alt="IFPI" /> <span>Scrum Lab</span></a>
+        <div class="d-flex align-items-center flex-wrap justify-content-end gap-2">
+          <span class="navbar-text small">Engenharia de Software · Trabalho em trio</span>
+          <a class="btn btn-outline-success btn-sm d-inline-flex align-items-center gap-2" href="DOCUMENTACAO.md" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 4v13a3 3 0 0 0 3 3M9 8h6M9 12h6"/></svg>
+            Documentação
+          </a>
+          <a class="btn btn-success btn-sm d-inline-flex align-items-center gap-2" href="index2.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5M9.5 20v-5h5v5"/></svg>
+            Versão final
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container py-4" id="inicio">
+      <header class="page-heading mb-4">
+        <p class="text-uppercase text-secondary small fw-semibold mb-2">Atividades práticas</p>
+        <h1 class="h2 mb-2">Scrum em equipe</h1>
+        <p class="text-body-secondary mb-0">Protótipos, decisões e respostas das atividades 01 a 12.</p>
+      </header>
+
+      <nav class="activity-navigation mb-4" aria-label="Navegação das atividades">
+        <div class="nav nav-tabs flex-nowrap overflow-x-auto" id="activity-tabs" role="tablist">
+          <button class="nav-link active text-nowrap" id="tab-activity-1" data-bs-toggle="tab" data-bs-target="#atividade-1" type="button" role="tab" aria-controls="atividade-1" aria-selected="true">01 · Introdução ao Scrum</button>
+          <button class="nav-link text-nowrap" id="tab-activity-2" data-bs-toggle="tab" data-bs-target="#atividade-2" type="button" role="tab" aria-controls="atividade-2" aria-selected="false">02 · Papéis e eventos</button>
+          <button class="nav-link text-nowrap" id="tab-activity-3" data-bs-toggle="tab" data-bs-target="#atividade-3" type="button" role="tab" aria-controls="atividade-3" aria-selected="false">03 · Product Owner</button>
+          <button class="nav-link text-nowrap" id="tab-activity-4" data-bs-toggle="tab" data-bs-target="#atividade-4" type="button" role="tab" aria-controls="atividade-4" aria-selected="false">04 · Scrum Master</button>
+          <button class="nav-link text-nowrap" id="tab-activity-5" data-bs-toggle="tab" data-bs-target="#atividade-5" type="button" role="tab" aria-controls="atividade-5" aria-selected="false">05 · Time Scrum</button>
+          <button class="nav-link text-nowrap" id="tab-activity-6-10" data-bs-toggle="tab" data-bs-target="#atividade-6-10" type="button" role="tab" aria-controls="atividade-6-10" aria-selected="false">06–10 · Eventos do Scrum</button>
+          <button class="nav-link text-nowrap" id="tab-activity-11" data-bs-toggle="tab" data-bs-target="#atividade-11" type="button" role="tab" aria-controls="atividade-11" aria-selected="false">11 · Product Backlog</button>
+          <button class="nav-link text-nowrap" id="tab-activity-12" data-bs-toggle="tab" data-bs-target="#atividade-12" type="button" role="tab" aria-controls="atividade-12" aria-selected="false">12 · User Stories</button>
+          <button class="nav-link text-nowrap" id="tab-team" data-bs-toggle="tab" data-bs-target="#integrantes" type="button" role="tab" aria-controls="integrantes" aria-selected="false">Equipe</button>
+        </div>
+      </nav>
+
+      <div class="tab-content" id="activity-tab-content">
+        <section class="tab-pane fade show active" id="atividade-1" role="tabpanel" aria-labelledby="tab-activity-1" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividade 01</span>
+              <h2 class="h3 mb-1">Introdução ao Scrum</h2>
+              <p class="text-body-secondary mb-0">Aplicamos transparência, inspeção e adaptação em duas rodadas de prototipagem.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-info" role="note">
+            <strong>Meta da simulação</strong>
+            <p class="mb-0">Permitir que uma pessoa consulte a disponibilidade da Sala 1 e entenda a resposta do aplicativo.</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Integrantes e responsabilidades</strong></div>
+            <div class="card-body">
+              <p class="small text-body-secondary">Os nomes vêm da aba Equipe. A segunda rodada troca os três papéis conforme o roteiro do PDF.</p>
+              <h3 class="h6">Rodada 1</h3>
+              <div class="list-group mb-3" id="activity-one-roles"></div>
+              <h3 class="h6">Rodada 2 · papéis trocados</h3>
+              <div class="list-group" id="activity-one-roles-r2"></div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white d-flex align-items-center flex-wrap gap-2">
+              <span class="badge text-bg-secondary">Rodada 1</span>
+              <strong>Protótipo inicial</strong>
+            </div>
+            <div class="card-body">
+              <p class="text-body-secondary">Na primeira versão, a resposta fica em branco quando o horário está ocupado.</p>
+              <div class="row g-4 align-items-start">
+                <div class="col-lg-5">
+                  <div class="prototype-device reservation-preview" aria-label="Protótipo do aplicativo Biblioteca IFPI">
+                    <div class="reservation-status-bar">
+                      <span data-server-clock>09:15</span>
+                      <span class="reservation-status-icons" aria-hidden="true">
+                        <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                        <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-brand">
+                      <div class="reservation-institution">
+                        <img src="logo-ifpi.svg" alt="" />
+                        <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                      </div>
+                      <span class="reservation-slogan">Educação<br />que transforma</span>
+                      <span class="reservation-menu" aria-label="Menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="login-screen" data-login-screen>
+                      <div class="login-mark"><img src="logo-ifpi.svg" alt="" /></div>
+                      <strong class="login-title">Biblioteca IFPI</strong>
+                      <span class="login-subtitle">Entre para consultar a disponibilidade das salas</span>
+                       <label class="form-label reservation-label" for="login-user-activity1-round1">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                        <span>Usuário</span>
+                      </label>
+                       <input id="login-user-activity1-round1" class="form-control form-control-sm login-input" type="text" data-login-user value="aluno" placeholder="aluno" autocomplete="off" />
+                       <label class="form-label reservation-label" for="login-password-activity1-round1">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                        <span>Senha</span>
+                      </label>
+                       <input id="login-password-activity1-round1" class="form-control form-control-sm login-input" type="password" data-login-password value="ifpi123" placeholder="ifpi123" autocomplete="off" />
+                      <button class="btn btn-success login-submit" data-login-submit type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18" /></svg>
+                        Entrar
+                      </button>
+                      <span class="login-feedback" data-login-feedback aria-live="polite">Login demonstrativo: aluno / ifpi123</span>
+                    </div>
+                    <div class="reservation-screen" data-app-screen hidden>
+                      <div class="reservation-hero">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5M4 9h16M5 9v10m4-10v10m6-10v10m4-10v10M3 20h18M2 22h20" /></svg>
+                        <span><strong>Biblioteca IFPI</strong><small>Consulta de Disponibilidade da Sala</small></span>
+                      </div>
+                      <div class="reservation-form">
+                        <label class="form-label reservation-label" for="round-one-room">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                          <span>Selecione a Sala</span>
+                        </label>
+                        <select class="form-select form-select-sm reservation-select" id="round-one-room">
+                          <option value="sala-1">Sala 1</option>
+                        </select>
+                        <label class="form-label reservation-label" for="round-one-time">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                          <span>Selecione o Horário</span>
+                        </label>
+                        <select class="form-select form-select-sm reservation-select" id="round-one-time">
+                          <option value="9">09:00</option>
+                          <option value="10" selected>10:00</option>
+                          <option value="11">11:00</option>
+                        </select>
+                        <button class="btn btn-success reservation-submit" id="round-one-consult" type="button">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+                          Consultar
+                        </button>
+                        <div class="prototype-response mt-3" id="round-one-response" aria-live="polite">
+                          <strong class="prototype-response-title">Informações</strong>
+                          <span class="prototype-response-message">Escolha a sala e o horário para verificar disponibilidade.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <nav class="reservation-bottom-nav" aria-label="Navegação do aplicativo">
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Eventos</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Sobre o IFPI</span>
+                    </nav>
+                  </div>
+                </div>
+                <div class="col-lg-7">
+                  <h3 class="h6">Resposta do grupo · primeiro teste</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0" id="round-one-log">
+                    <p class="mb-0">Na primeira rodada, percebemos que às 9h a sala apareceu como livre. Às 10h, a resposta ficou em branco; por isso, não conseguimos saber se o horário estava ocupado ou se havia ocorrido um erro.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="alert alert-secondary" role="note">
+            <strong>Inspeção e troca de responsabilidades</strong>
+            <p class="mb-0">Depois do primeiro teste, trocamos os papéis conforme a tabela na aba Equipe e ajustamos a resposta para o horário ocupado.</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white d-flex align-items-center flex-wrap gap-2">
+              <span class="badge text-bg-primary">Rodada 2</span>
+              <strong>Protótipo adaptado</strong>
+            </div>
+            <div class="card-body">
+              <p class="text-body-secondary">Nesta versão, a tela informa claramente quando a sala está ocupada.</p>
+              <div class="row g-4 align-items-start">
+                <div class="col-lg-5">
+                  <div class="prototype-device reservation-preview" aria-label="Protótipo adaptado do aplicativo Biblioteca IFPI">
+                    <div class="reservation-status-bar">
+                      <span data-server-clock>09:15</span>
+                      <span class="reservation-status-icons" aria-hidden="true">
+                        <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                        <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-brand">
+                      <div class="reservation-institution">
+                        <img src="logo-ifpi.svg" alt="" />
+                        <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                      </div>
+                      <span class="reservation-slogan">Educação<br />que transforma</span>
+                      <span class="reservation-menu" aria-label="Menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="login-screen" data-login-screen>
+                      <div class="login-mark"><img src="logo-ifpi.svg" alt="" /></div>
+                      <strong class="login-title">Biblioteca IFPI</strong>
+                      <span class="login-subtitle">Entre para consultar a disponibilidade das salas</span>
+                       <label class="form-label reservation-label" for="login-user-activity1-round2">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                        <span>Usuário</span>
+                      </label>
+                       <input id="login-user-activity1-round2" class="form-control form-control-sm login-input" type="text" data-login-user value="aluno" placeholder="aluno" autocomplete="off" />
+                       <label class="form-label reservation-label" for="login-password-activity1-round2">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                        <span>Senha</span>
+                      </label>
+                       <input id="login-password-activity1-round2" class="form-control form-control-sm login-input" type="password" data-login-password value="ifpi123" placeholder="ifpi123" autocomplete="off" />
+                      <button class="btn btn-success login-submit" data-login-submit type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18" /></svg>
+                        Entrar
+                      </button>
+                      <span class="login-feedback" data-login-feedback aria-live="polite">Login demonstrativo: aluno / ifpi123</span>
+                    </div>
+                    <div class="reservation-screen" data-app-screen hidden>
+                      <div class="reservation-hero">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5M4 9h16M5 9v10m4-10v10m6-10v10m4-10v10M3 20h18M2 22h20" /></svg>
+                        <span><strong>Biblioteca IFPI</strong><small>Consulta de Disponibilidade da Sala</small></span>
+                      </div>
+                      <div class="reservation-form">
+                        <label class="form-label reservation-label" for="round-two-room">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                          <span>Selecione a Sala</span>
+                        </label>
+                        <select class="form-select form-select-sm reservation-select" id="round-two-room">
+                          <option value="sala-1">Sala 1</option>
+                        </select>
+                        <label class="form-label reservation-label" for="round-two-time">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                          <span>Selecione o Horário</span>
+                        </label>
+                        <select class="form-select form-select-sm reservation-select" id="round-two-time">
+                          <option value="9">09:00</option>
+                          <option value="10" selected>10:00</option>
+                          <option value="11">11:00</option>
+                        </select>
+                        <button class="btn btn-success reservation-submit" id="round-two-consult" type="button">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+                          Consultar
+                        </button>
+                        <div class="prototype-response mt-3" id="round-two-response" aria-live="polite">
+                          <strong class="prototype-response-title">Informações</strong>
+                          <span class="prototype-response-message">Escolha a sala e o horário para verificar disponibilidade.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <nav class="reservation-bottom-nav" aria-label="Navegação do aplicativo">
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Eventos</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Sobre o IFPI</span>
+                    </nav>
+                  </div>
+                </div>
+                <div class="col-lg-7">
+                  <h3 class="h6">Resposta do grupo · segundo teste</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0" id="round-two-log">
+                    <p class="mb-0">Na segunda rodada, incluímos a mensagem “Sala 1 ocupada” para as 10h. A segunda pessoa identificou o horário livre e o ocupado, então a mudança deixou a resposta mais clara.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm">
+            <div class="card-header bg-white"><strong>O que aprendemos</strong></div>
+            <div class="card-body">
+              <div class="row row-cols-1 row-cols-lg-2 g-3">
+                <div class="col">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Transparência</h3>
+                     <p class="mb-0">Na apresentação, mostraremos a sala, os três horários, o botão de consulta e a resposta do aplicativo para que todas as pessoas possam acompanhar o teste.</p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Inspeção</h3>
+                    <p class="mb-0">No primeiro teste, identificamos que a tela vazia das 10h deixou a pessoa em dúvida, embora o horário das 9h estivesse claro.</p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Adaptação</h3>
+                    <p class="mb-0">Depois da observação, substituímos a resposta em branco por uma mensagem de horário ocupado. No segundo teste, a situação ficou mais fácil de entender.</p>
+                  </div>
+                </div>
+                <div class="col">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Valor do Scrum</h3>
+                    <p class="mb-0">Praticamos abertura quando ouvimos a dificuldade encontrada no teste e conversamos sobre a mudança sem esconder o problema da primeira versão.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+             </article>
+        </section>
+
+        <section class="tab-pane fade" id="atividade-2" role="tabpanel" aria-labelledby="tab-activity-2" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividade 02</span>
+              <h2 class="h3 mb-1">Papéis, artefatos e eventos</h2>
+              <p class="text-body-secondary mb-0">Planejamos, simulamos e avaliamos a função de reserva de salas.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-info" role="note">
+            <strong>Meta do exercício</strong>
+            <p class="mb-0">Evitar que duas pessoas reservem a mesma sala no mesmo horário.</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Time Scrum e Product Backlog</strong></div>
+            <div class="card-body">
+              <p class="small text-body-secondary mb-2">Com base nos nomes cadastrados na aba Equipe, assumimos estes papéis na primeira rodada:</p>
+              <div class="list-group mb-4" id="activity-two-roles"></div>
+              <h3 class="h6">Meta do Produto</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-3">
+                <p class="mb-0">Nossa Meta do Produto é permitir que estudantes reservem salas de estudo com clareza e sem conflitos de horário.</p>
+              </div>
+              <div class="backlog-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <strong>Product Backlog</strong>
+                <span class="small text-body-secondary">Use as setas para mudar a ordem; ela fica salva neste navegador.</span>
+              </div>
+              <ol class="list-group list-group-numbered mb-3" id="product-backlog-list"></ol>
+              <h3 class="h6">Por que a reserva vem primeiro?</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <p class="mb-0">Colocamos a reserva em primeiro lugar porque ela resolve o problema central do cenário: duas pessoas não devem solicitar a mesma sala no mesmo horário.</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="row g-3 mb-4">
+            <div class="col-lg-6">
+              <article class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Planejamento da Sprint</strong></div>
+                <div class="card-body">
+                  <h3 class="h6">Meta da Sprint</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary">
+                    <p class="mb-0">Nesta Sprint, planejamos permitir a reserva da Sala 1 nos horários livres e apresentar uma resposta clara quando o horário estiver ocupado.</p>
+                  </div>
+                  <h3 class="h6">Plano no Sprint Backlog</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                    <p class="mb-0">Como Developers, planejamos desenhar a tela de escolha do horário, simular as respostas de confirmação e ocupação e executar os dois testes previstos.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Reunião Diária</strong></div>
+                <div class="card-body">
+                  <p class="small text-body-secondary">O rascunho inicial só previa a confirmação da reserva.</p>
+                  <h3 class="h6">Ajuste no Sprint Backlog</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                    <p class="mb-0">Na Reunião Diária, percebemos que faltava tratar horários ocupados. Atualizamos o plano para incluir uma resposta que avisa sobre a ocupação sem confirmar uma reserva inválida.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Protótipo e testes do incremento</strong></div>
+            <div class="card-body">
+              <p class="text-body-secondary">O protótipo confirma a reserva às 9h e deve recusá-la às 10h.</p>
+              <div class="row g-4 align-items-start">
+                <div class="col-lg-4">
+                    <div class="prototype-device reservation-preview" aria-label="Protótipo de reserva do aplicativo Biblioteca IFPI">
+                      <div class="reservation-status-bar">
+                        <span data-server-clock>09:15</span>
+                        <span class="reservation-status-icons" aria-hidden="true">
+                          <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                          <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                        </span>
+                      </div>
+                      <div class="reservation-brand">
+                        <div class="reservation-institution">
+                          <img src="logo-ifpi.svg" alt="" />
+                          <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                        </div>
+                        <span class="reservation-slogan">Educação<br />que transforma</span>
+                        <span class="reservation-menu" aria-label="Menu">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                        </span>
+                      </div>
+                      <div class="reservation-ribbon" aria-hidden="true"></div>
+                      <div class="login-screen" data-login-screen>
+                      <div class="login-mark"><img src="logo-ifpi.svg" alt="" /></div>
+                      <strong class="login-title">Biblioteca IFPI</strong>
+                      <span class="login-subtitle">Entre para consultar a disponibilidade das salas</span>
+                       <label class="form-label reservation-label" for="login-user-activity2">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                        <span>Usuário</span>
+                      </label>
+                       <input id="login-user-activity2" class="form-control form-control-sm login-input" type="text" data-login-user value="aluno" placeholder="aluno" autocomplete="off" />
+                       <label class="form-label reservation-label" for="login-password-activity2">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                        <span>Senha</span>
+                      </label>
+                       <input id="login-password-activity2" class="form-control form-control-sm login-input" type="password" data-login-password value="ifpi123" placeholder="ifpi123" autocomplete="off" />
+                      <button class="btn btn-success login-submit" data-login-submit type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18" /></svg>
+                        Entrar
+                      </button>
+                      <span class="login-feedback" data-login-feedback aria-live="polite">Login demonstrativo: aluno / ifpi123</span>
+                    </div>
+                    <div class="reservation-screen" data-app-screen hidden>
+                        <div class="reservation-hero">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5M4 9h16M5 9v10m4-10v10m6-10v10m4-10v10M3 20h18M2 22h20" /></svg>
+                          <span><strong>Biblioteca IFPI</strong><small>Consulta de Disponibilidade da Sala</small></span>
+                        </div>
+                        <div class="reservation-form">
+                          <label class="form-label reservation-label" for="reservation-room">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                            <span>Selecione a Sala</span>
+                          </label>
+                          <select class="form-select form-select-sm reservation-select" id="reservation-room">
+                            <option value="sala-1">Sala 1</option>
+                          </select>
+                          <label class="form-label reservation-label" for="reservation-time">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                            <span>Selecione o Horário</span>
+                          </label>
+                          <select class="form-select form-select-sm reservation-select" id="reservation-time">
+                            <option value="9">09:00</option>
+                            <option value="10" selected>10:00</option>
+                          </select>
+                          <button class="btn btn-success reservation-submit" id="reserve-button" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+                            Reservar
+                          </button>
+                          <div class="prototype-response mt-3" id="reservation-response" aria-live="polite">
+                            <strong class="prototype-response-title">Informações</strong>
+                            <span class="prototype-response-message">Selecione uma sala e horário para consultar.</span>
+                          </div>
+                        </div>
+                      </div>
+                      <nav class="reservation-bottom-nav" aria-label="Navegação do aplicativo">
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Eventos</span>
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Sobre o IFPI</span>
+                      </nav>
+                    </div>
+                  </div>
+                <div class="col-lg-8">
+                  <div class="list-group mb-3">
+                    <div class="list-group-item">
+                      <strong>Teste A · Sala 1 às 9h</strong><p class="small text-body-secondary mb-0">No celular, escolha a Sala 1 às 9h e reserve. Esperado: confirmar a reserva.</p>
+                    </div>
+                    <div class="list-group-item">
+                      <strong>Teste B · Sala 1 às 10h</strong><p class="small text-body-secondary mb-0">No celular, escolha a Sala 1 às 10h e reserve. Esperado: avisar que está ocupada, sem confirmar.</p>
+                    </div>
+                  </div>
+                  <h3 class="h6">Resposta dos testes</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0" id="activity-two-tests" aria-live="polite">
+                    <p class="mb-0">Faça os testes no celular ao lado; o que for observado aparece aqui.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <article class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Revisão da Sprint</strong></div>
+                <div class="card-body">
+                  <h3 class="h6">Sugestão recebida</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary">
+                    <p class="mb-0">Na revisão, recebemos a sugestão de mostrar o nome da sala e o horário junto à confirmação.</p>
+                  </div>
+                  <h3 class="h6">Nossa decisão</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                    <p class="mb-0">Decidimos registrar essa melhoria no Product Backlog para uma próxima Sprint, pois a reserva já funciona, mas a confirmação pode ficar mais clara.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Retrospectiva</strong></div>
+                <div class="card-body">
+                  <h3 class="h6">Ação para o próximo ciclo</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary">
+                    <p class="mb-0">No próximo ciclo, vamos combinar os casos de teste antes de desenhar as telas para não esquecer respostas importantes.</p>
+                  </div>
+                  <div class="border-top pt-3">
+                    <p class="small mb-1"><strong>Produto:</strong> melhoramos uma funcionalidade para quem usa o aplicativo.</p>
+                    <p class="small mb-0"><strong>Processo:</strong> melhoramos a forma como trabalhamos em equipe.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-pane fade" id="atividade-3" role="tabpanel" aria-labelledby="tab-activity-3" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividade 03</span>
+              <h2 class="h3 mb-1">Product Owner</h2>
+              <p class="text-body-secondary mb-0">Priorizamos melhorias pelo valor para estudantes e revimos a decisão com fatos novos.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-warning" role="note">
+            <strong>Contexto</strong>
+            <p class="mb-0">Cinco estudantes chegaram atrasados porque esqueceram o horário da reserva. O aplicativo já envia notificações e a equipe consegue desenvolver uma melhoria.</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Responsabilidades da decisão</strong></div>
+            <div class="card-body">
+              <p class="small text-body-secondary">A primeira decisão usa os papéis abaixo; na revisão, os papéis são trocados conforme o roteiro.</p>
+              <h3 class="h6">Primeira decisão</h3>
+              <div class="list-group mb-3" id="activity-three-roles"></div>
+              <h3 class="h6">Decisão revisada · papéis trocados</h3>
+              <div class="list-group" id="activity-three-roles-r2"></div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Primeira decisão do Product Owner</strong></div>
+            <div class="card-body">
+              <h3 class="h6">Meta do Produto</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary">
+                <p class="mb-0">Nossa Meta do Produto é ajudar estudantes a usar as salas de estudo sem esquecer suas reservas e sem deixar horários livres bloqueados.</p>
+              </div>
+              <p class="small text-body-secondary">Esta é nossa sugestão inicial padrão. Podemos testar outra ordem nos menus sem alterar a resposta salva.</p>
+              <div class="row g-3 priority-board">
+                <div class="col-md-4"><div class="priority-column"><div class="d-flex justify-content-between mb-2"><strong>1º · Agora</strong><span class="badge text-bg-primary">1</span></div><div class="priority-drop" id="initial-first"></div></div></div>
+                <div class="col-md-4"><div class="priority-column"><div class="d-flex justify-content-between mb-2"><strong>2º · Depois</strong><span class="badge text-bg-secondary">2</span></div><div class="priority-drop" id="initial-second"></div></div></div>
+                <div class="col-md-4"><div class="priority-column"><div class="d-flex justify-content-between mb-2"><strong>3º · Pode esperar</strong><span class="badge text-bg-secondary">3</span></div><div class="priority-drop" id="initial-third"></div></div></div>
+              </div>
+              <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+                <div class="d-flex flex-wrap gap-2" id="initial-controls"></div>
+                <button class="btn btn-sm btn-outline-secondary" id="initial-reset-order" type="button">Restaurar ordem padrão</button>
+              </div>
+              <h3 class="h6">Nossa justificativa</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <p class="mb-0">Priorizamos o lembrete porque cinco estudantes chegaram atrasados e o aplicativo já envia notificações. Deixamos a personalização das cores para depois porque ela não resolve esse problema urgente.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Nova informação e decisão revisada</strong></div>
+            <div class="card-body">
+              <div class="alert alert-warning">
+                <strong>Oito reservas ficaram sem uso.</strong>
+                <p class="mb-0">Os estudantes avisaram que não iriam, mas os horários continuaram bloqueados. Outras pessoas tentaram reservar e encontraram todos os horários ocupados.</p>
+              </div>
+              <p class="small text-body-secondary">Antes de revisar a decisão, trocamos os papéis conforme a tabela na aba Equipe. Esta é nossa ordem revisada padrão.</p>
+              <div class="row g-3 priority-board">
+                <div class="col-md-4"><div class="priority-column"><div class="d-flex justify-content-between mb-2"><strong>1º · Agora</strong><span class="badge text-bg-primary">1</span></div><div class="priority-drop" id="revised-first"></div></div></div>
+                <div class="col-md-4"><div class="priority-column"><div class="d-flex justify-content-between mb-2"><strong>2º · Depois</strong><span class="badge text-bg-secondary">2</span></div><div class="priority-drop" id="revised-second"></div></div></div>
+                <div class="col-md-4"><div class="priority-column"><div class="d-flex justify-content-between mb-2"><strong>3º · Pode esperar</strong><span class="badge text-bg-secondary">3</span></div><div class="priority-drop" id="revised-third"></div></div></div>
+              </div>
+              <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+                <div class="d-flex flex-wrap gap-2" id="revised-controls"></div>
+                <button class="btn btn-sm btn-outline-secondary" id="revised-reset-order" type="button">Restaurar ordem padrão</button>
+              </div>
+              <h3 class="h6">O que mudou e por quê?</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <p class="mb-0">Mudamos a prioridade para o cancelamento porque oito reservas sem uso continuaram bloqueando horários. Ao liberar uma reserva cancelada, ajudamos outras pessoas a encontrar um horário disponível. Mantivemos o lembrete em segundo e as cores em terceiro.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm">
+            <div class="card-header bg-white"><strong>Demonstração da melhoria escolhida</strong></div>
+            <div class="card-body">
+              <div class="row g-3 align-items-end mb-3">
+                <div class="col-md-5">
+                  <label class="form-label" for="demo-feature">Melhoria demonstrada</label>
+                  <select class="form-select" id="demo-feature">
+                    <option value="" selected>Escolha uma melhoria</option>
+                    <option value="cancel">Cancelar reserva</option>
+                    <option value="reminder">Enviar lembrete</option>
+                    <option value="colors">Personalizar as cores</option>
+                  </select>
+                </div>
+                <div class="col-md-auto"><button class="btn btn-primary" id="run-demo" type="button">Executar demonstração</button></div>
+              </div>
+              <div class="row g-4 align-items-start mt-2">
+                <div class="col-md-5">
+                  <h3 class="h6">Tela demonstrativa · Minhas reservas</h3>
+                  <div class="prototype-device reservation-preview demo-phone" id="demo-phone" aria-label="Tela de demonstração da melhoria escolhida">
+                    <div class="reservation-status-bar">
+                      <span data-server-clock>09:15</span>
+                      <span class="reservation-status-icons" aria-hidden="true">
+                        <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                        <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-brand">
+                      <div class="reservation-institution">
+                        <img src="logo-ifpi.svg" alt="" />
+                        <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                      </div>
+                      <span class="reservation-slogan">Educação<br />que transforma</span>
+                      <span class="reservation-menu" aria-label="Menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="reservation-screen">
+                      <div class="reservation-hero">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>
+                        <span><strong data-demo-title>Minhas reservas</strong><small data-demo-subtitle>Reserva ativa</small></span>
+                      </div>
+                      <div class="reservation-form">
+                        <div class="cancel-card" data-demo-card data-state="reservada">
+                          <span class="cancel-card-title" data-demo-card-title>Sala 1 · 10h</span>
+                          <span class="cancel-card-owner" data-demo-card-owner>Reserva de Ana</span>
+                          <span class="cancel-card-badge" data-demo-card-badge>Reservada</span>
+                        </div>
+                        <button class="btn btn-danger reservation-submit mt-2" data-demo-action type="button">Cancelar reserva</button>
+                        <div class="demo-color-options mt-2" data-demo-color-options hidden aria-label="Escolha de cor">
+                          <span class="small text-body-secondary">Escolha uma cor:</span>
+                          <div class="d-flex flex-wrap gap-1 mt-1">
+                            <button class="demo-color-choice demo-color-choice-green" data-demo-color-option="green" type="button" aria-label="Escolher verde IFPI">Verde IFPI</button>
+                            <button class="demo-color-choice demo-color-choice-blue" data-demo-color-option="blue" type="button" aria-label="Escolher azul">Azul</button>
+                            <button class="demo-color-choice demo-color-choice-purple" data-demo-color-option="purple" type="button" aria-label="Escolher roxo">Roxo</button>
+                          </div>
+                        </div>
+                        <div class="prototype-response mt-3" data-demo-response aria-live="polite">
+                          <strong class="prototype-response-title" data-demo-response-title>Confirmação</strong>
+                          <span class="prototype-response-message" data-demo-response-message>A estudante pode confirmar ou voltar.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <nav class="reservation-bottom-nav" aria-label="Navegação da tela demonstrativa">
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Reservas</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Ajuda</span>
+                    </nav>
+                  </div>
+                </div>
+                <div class="col-md-7">
+                  <h3 class="h6">Etapas da simulação</h3>
+                  <div class="row g-3 flow-stage" id="flow-stage"></div>
+                  <p class="small text-body-secondary mb-3" id="demo-step-status" aria-live="polite">Escolha uma melhoria e clique em “Executar demonstração” para acompanhar a simulação na tela.</p>
+                  <h3 class="h6" data-demo-result-title>Resultado esperado após confirmar</h3>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                        <strong>Minhas reservas</strong>
+                        <p class="mb-0">A reserva da Ana aparece como cancelada.</p>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                        <strong>Consultar horários</strong>
+                        <p class="mb-0">A Sala 1 às 10h aparece livre para outra pessoa.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="alert alert-info mt-3 mb-0" id="demo-result" aria-live="polite">Escolhemos a melhoria e mostramos como ela ajuda a resolver o problema do cenário.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-pane fade" id="atividade-4" role="tabpanel" aria-labelledby="tab-activity-4" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividade 04</span>
+              <h2 class="h3 mb-1">Scrum Master</h2>
+              <p class="text-body-secondary mb-0">Encaminhamos um impedimento e adaptamos o plano enquanto o acesso não volta.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-info" role="note">
+            <strong>Meta da Sprint</strong>
+            <p class="mb-0">Permitir que o estudante cancele uma reserva e que o horário volte a ficar disponível para outra pessoa.</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Rodada 1 · Encaminhamento do impedimento</strong></div>
+            <div class="card-body">
+              <p class="small text-body-secondary mb-2">Papéis nesta rodada, conforme a aba Equipe:</p>
+              <div class="list-group mb-3" id="activity-four-roles"></div>
+              <div class="alert alert-warning" role="note">
+                <strong>Impedimento</strong>
+                <p class="mb-0">O representante dos Developers estava pronto para testar o cancelamento, mas a <strong>conta de teste perdeu o acesso ao ambiente de teste</strong>. Somente a equipe de suporte pode restabelecer esse acesso.</p>
+              </div>
+
+              <h3 class="h6">Conversa de dois minutos</h3>
+              <p class="small text-body-secondary">O Scrum Master fez duas perguntas: uma esclareceu o que ficou bloqueado; a outra definiu quem pode agir e como acompanhar a resposta.</p>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-2">
+                <p class="mb-1"><strong>Scrum Master · pergunta 1:</strong> O que ficou bloqueado e como isso afeta a Meta da Sprint?</p>
+                <p class="mb-0"><strong>Representante dos Developers:</strong> O teste de cancelamento ficou bloqueado porque a conta de teste perdeu o acesso ao ambiente. Sem isso, não conseguimos verificar se o horário volta a ficar disponível, que é exatamente o que a meta pede.</p>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-3">
+                <p class="mb-1"><strong>Scrum Master · pergunta 2:</strong> Quem pode agir e como vamos acompanhar a resposta?</p>
+                <p class="mb-0"><strong>Product Owner:</strong> Somente o suporte pode restabelecer o acesso. <strong>Representante dos Developers:</strong> vamos enviar a mensagem ao suporte agora e o trio confere a resposta amanhã, antes de retomar o teste.</p>
+              </div>
+
+              <h3 class="h6">Registro do encaminhamento</h3>
+              <div class="table-responsive mb-3">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <tbody>
+                    <tr><th style="width: 30%;">Impedimento</th><td>Conta de teste sem acesso ao ambiente de teste.</td></tr>
+                    <tr><th>Efeito sobre a meta</th><td>Teste de cancelamento bloqueado; não é possível verificar a liberação do horário.</td></tr>
+                    <tr><th>Ação combinada</th><td>Enviar mensagem ao suporte pedindo o restabelecimento do acesso.</td></tr>
+                    <tr><th>Quem aciona</th><td>Representante dos Developers envia; Scrum Master acompanha a resposta.</td></tr>
+                    <tr><th>Quando verificar</th><td>Amanhã, antes de retomar o teste de cancelamento.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 class="h6">Mensagem simulada ao suporte</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <p class="mb-0">“Olá! Nossa conta de teste perdeu o acesso ao ambiente de teste do aplicativo da biblioteca. Sem esse acesso, o teste de cancelamento da reserva da Sala 1 às 10h está bloqueado. Podem restabelecer o acesso? Avisamos assim que o teste puder ser executado.”</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm">
+            <div class="card-header bg-white"><strong>Rodada 2 · Adaptação do plano enquanto aguardamos</strong></div>
+            <div class="card-body">
+              <div class="alert alert-secondary" role="note">
+                <strong>Resposta do suporte:</strong> poderá restabelecer o acesso amanhã. Trocamos os papéis conforme a aba Equipe.
+              </div>
+              <p class="small text-body-secondary mb-2">Papéis nesta rodada:</p>
+              <div class="list-group mb-3" id="activity-four-roles-r2"></div>
+
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-2">
+                <p class="mb-1"><strong>Novo Scrum Master · pergunta:</strong> O que o time pode adiantar hoje e como vamos saber se o acesso voltou?</p>
+                <p class="mb-0"><strong>Product Owner:</strong> o comportamento esperado continua o mesmo — ao cancelar, a reserva fica cancelada e o horário volta a ficar livre na consulta. <strong>Representante dos Developers:</strong> hoje podemos desenhar a confirmação de cancelamento e preparar os casos de teste; o teste no aplicativo depende do acesso, que vamos conferir amanhã.</p>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Pode ser adiantado hoje</h3>
+                    <p class="mb-0">Desenhar a confirmação de cancelamento em papel e preparar os casos de teste da Sala 1 às 10h, com o fluxo abaixo.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Depende do suporte</h3>
+                    <p class="mb-0">Executar o teste de cancelamento no aplicativo. O impedimento continua aberto enquanto o acesso estiver indisponível.</p>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="h6">Fluxo de cancelamento (reserva fictícia da Sala 1 às 10h)</h3>
+               <div class="row g-4 align-items-start mb-3">
+                 <div class="col-md-8">
+                   <span class="badge text-bg-warning mb-2">Protótipo de desenho · teste real pendente (acesso bloqueado)</span>
+                   <div class="row g-3 two-screen-grid">
+                     <div class="col-6">
+                       <p class="text-center small fw-semibold mb-2">Celular de Ana · Minhas reservas</p>
+                   <div class="prototype-device reservation-preview has-modal" aria-label="Protótipo de cancelamento do aplicativo Biblioteca IFPI">
+                    <div class="reservation-status-bar">
+                      <span data-server-clock>09:15</span>
+                      <span class="reservation-status-icons" aria-hidden="true">
+                        <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                        <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-brand">
+                      <div class="reservation-institution">
+                        <img src="logo-ifpi.svg" alt="" />
+                        <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                      </div>
+                      <span class="reservation-slogan">Educação<br />que transforma</span>
+                      <span class="reservation-menu" aria-label="Menu">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="login-screen" data-login-screen>
+                      <div class="login-mark"><img src="logo-ifpi.svg" alt="" /></div>
+                      <strong class="login-title">Biblioteca IFPI</strong>
+                      <span class="login-subtitle">Entre para gerenciar suas reservas</span>
+                       <label class="form-label reservation-label" for="login-user-activity4">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                        <span>Usuário</span>
+                      </label>
+                       <input id="login-user-activity4" class="form-control form-control-sm login-input" type="text" data-login-user value="aluno" placeholder="aluno" autocomplete="off" />
+                       <label class="form-label reservation-label" for="login-password-activity4">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+                        <span>Senha</span>
+                      </label>
+                       <input id="login-password-activity4" class="form-control form-control-sm login-input" type="password" data-login-password value="ifpi123" placeholder="ifpi123" autocomplete="off" />
+                      <button class="btn btn-success login-submit" data-login-submit type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M21 3v18" /></svg>
+                        Entrar
+                      </button>
+                      <span class="login-feedback" data-login-feedback aria-live="polite">Login demonstrativo: aluno / ifpi123</span>
+                    </div>
+                    <div class="reservation-screen" data-app-screen hidden>
+                      <div class="reservation-hero">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>
+                        <span><strong>Minhas reservas</strong><small>Cancelamento de reserva</small></span>
+                      </div>
+                      <div class="reservation-form">
+                        <div class="cancel-card" id="cancel-card" data-state="reservada">
+                          <span class="cancel-card-title">Sala 1 · 10:00</span>
+                           <span class="cancel-card-owner">Reserva de Ana</span>
+                          <span class="cancel-card-badge" id="cancel-badge">Reservada</span>
+                        </div>
+                        <button class="btn btn-danger reservation-submit mt-2" id="cancel-start" type="button">Cancelar reserva</button>
+                        <button class="btn btn-success reservation-submit mt-2" id="cancel-consult" type="button" hidden>Consultar horários</button>
+                        <button class="btn btn-outline-secondary reservation-submit mt-1" id="cancel-reset" type="button" hidden>Reiniciar</button>
+                        <div class="prototype-response mt-3" id="cancel-response" aria-live="polite">
+                          <strong class="prototype-response-title">Informações</strong>
+                          <span class="prototype-response-message">Reserva ativa. Toque em “Cancelar reserva”.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <nav class="reservation-bottom-nav" aria-label="Navegação do aplicativo">
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Eventos</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Sobre o IFPI</span>
+                    </nav>
+                    <div class="phone-modal" id="cancel-modal" role="dialog" aria-label="Confirmar cancelamento" hidden>
+                      <div class="phone-modal-box">
+                        <strong>Cancelar reserva?</strong>
+                        <p>Deseja cancelar a reserva da Sala 1 às 10h?</p>
+                        <div class="phone-modal-actions">
+                          <button class="btn btn-outline-secondary btn-sm" id="cancel-back" type="button">Voltar</button>
+                          <button class="btn btn-danger btn-sm" id="cancel-confirm" type="button">Confirmar</button>
+                        </div>
+                      </div>
+                     </div>
+                   </div>
+                 </div>
+                 <div class="col-6">
+                       <p class="text-center small fw-semibold mb-2">Celular de outro estudante · Consultar horários</p>
+                       <div class="prototype-device reservation-preview" aria-label="Celular de outro estudante: consultar horários após o cancelamento">
+                         <div class="reservation-status-bar">
+                           <span data-server-clock>09:15</span>
+                           <span class="reservation-status-icons" aria-hidden="true">
+                             <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                             <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                           </span>
+                         </div>
+                         <div class="reservation-brand">
+                           <div class="reservation-institution">
+                             <img src="logo-ifpi.svg" alt="" />
+                             <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                           </div>
+                           <span class="reservation-slogan">Educação<br />que transforma</span>
+                         </div>
+                         <div class="reservation-ribbon" aria-hidden="true"></div>
+                         <div class="reservation-screen">
+                           <div class="reservation-hero">
+                             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                             <span><strong>Consultar horários</strong><small>Outro estudante</small></span>
+                           </div>
+                           <div class="reservation-form">
+                             <label class="form-label reservation-label" for="cancel-consult-room">
+                               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                               <span>Selecione a Sala</span>
+                             </label>
+                             <select class="form-select form-select-sm reservation-select" id="cancel-consult-room">
+                               <option value="sala-1">Sala 1</option>
+                             </select>
+                             <label class="form-label reservation-label" for="cancel-consult-time">
+                               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                               <span>Selecione o Horário</span>
+                             </label>
+                             <select class="form-select form-select-sm reservation-select" id="cancel-consult-time">
+                               <option value="10" selected>10:00</option>
+                             </select>
+                             <button class="btn btn-success reservation-submit mt-1" id="cancel-consult-refresh" type="button">Consultar</button>
+                             <button class="btn btn-primary reservation-submit mt-1" id="cancel-consult-reserve" type="button" hidden>Reservar</button>
+                             <div class="prototype-response mt-3" id="cancel-consult-screen-response" aria-live="polite">
+                               <strong class="prototype-response-title">Consulta inicial</strong>
+                               <span class="prototype-response-message">Sala 1 às 10h ocupada.</span>
+                             </div>
+                           </div>
+                         </div>
+                         <nav class="reservation-bottom-nav" aria-label="Navegação da consulta">
+                           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                           <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Horários</span>
+                           <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Ajuda</span>
+                         </nav>
+                       </div>
+                     </div>
+                   </div>
+                 </div>
+                 <div class="col-md-4">
+                   <p class="small text-body-secondary"><strong>Estas duas telas são o desenho do fluxo, não o teste real.</strong> O teste no aplicativo continua bloqueado até o suporte restabelecer o acesso.</p>
+                  <ol class="small text-body-secondary">
+                    <li><strong>Estudante cancela:</strong> faça login, toque em “Cancelar reserva” e confirme. Esperado: reserva “Cancelada”.</li>
+                     <li><strong>Outra pessoa consulta:</strong> toque em “Consultar horários” ou “Atualizar consulta” na segunda tela. Esperado: Sala 1 às 10h livre.</li>
+                  </ol>
+                  <p class="small text-body-secondary mb-0">Depois que o acesso voltar, o mesmo roteiro será executado no aplicativo real.</p>
+                </div>
+              </div>
+
+              <div class="answer-message alert alert-light border-start border-4 border-primary mt-3 mb-0">
+                <p class="mb-0"><strong>Como verificar a remoção:</strong> vamos tentar entrar com a conta de teste no ambiente para conferir se o acesso voltou. Quando voltar, executamos o teste de cancelamento da Sala 1 às 10h: a reserva deve ser cancelada na consulta e o horário deve aparecer livre para outra pessoa.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-pane fade" id="atividade-5" role="tabpanel" aria-labelledby="tab-activity-5" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividade 05</span>
+              <h2 class="h3 mb-1">Time Scrum</h2>
+              <p class="text-body-secondary mb-0">Organizamos o trabalho em duas telas, reproduzimos a inconsistência e corrigimos o protótipo.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-info" role="note">
+            <strong>Meta da Sprint</strong>
+             <p class="mb-0">Permitir que Ana cancele sua reserva da Sala 1 às 10h e que outro estudante consiga ver o horário liberado na consulta.</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Papéis e plano da Sprint</strong></div>
+            <div class="card-body">
+              <p class="small text-body-secondary mb-2">Papéis nesta simulação, conforme a aba Equipe:</p>
+              <div class="list-group mb-3" id="activity-five-roles"></div>
+              <div class="table-responsive">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <thead><tr><th>Ação no plano</th><th>Quem conduz</th><th>Quem pode ajudar</th></tr></thead>
+                  <tbody>
+                    <tr><td>Definir o comportamento do cancelamento</td><td>Product Owner</td><td>Scrum Master e Representante dos Developers</td></tr>
+                    <tr><td>Desenhar as telas “Minhas reservas” e “Consultar horários”</td><td>Representante dos Developers</td><td>Product Owner</td></tr>
+                    <tr><td>Conferir o fluxo das duas telas</td><td>Scrum Master</td><td>Os dois, em conjunto</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Protótipo das duas telas</strong></div>
+            <div class="card-body">
+               <p class="text-body-secondary">Estado inicial: a Sala 1 está reservada por Ana às 10h e a consulta mostra o horário ocupado. Faça o teste direto nos celulares: no celular de Ana, toque em “Cancelar reserva” e escolha “Confirmar” ou “Voltar”; observe o que aparece nos dois aparelhos.</p>
+              <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-xl-5">
+                   <p class="text-center small fw-semibold mb-2">Celular de Ana · Minhas reservas</p>
+                   <div class="prototype-device reservation-preview has-modal" aria-label="Celular de Ana: Minhas reservas">
+                    <div class="reservation-status-bar">
+                      <span data-server-clock>09:15</span>
+                      <span class="reservation-status-icons" aria-hidden="true">
+                        <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                        <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-brand">
+                      <div class="reservation-institution">
+                        <img src="logo-ifpi.svg" alt="" />
+                        <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                      </div>
+                      <span class="reservation-slogan">Educação<br />que transforma</span>
+                    </div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="reservation-screen">
+                      <div class="reservation-hero">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>
+                         <span><strong>Minhas reservas</strong><small>Conta de Ana</small></span>
+                      </div>
+                      <div class="reservation-form">
+                        <div class="cancel-card" id="five-reservation-card" data-state="reservada">
+                          <span class="cancel-card-title">Sala 1 · 10h</span>
+                           <span class="cancel-card-owner">Reserva de Ana</span>
+                          <span class="cancel-card-badge" id="five-reservation-state">Reserva ativa</span>
+                        </div>
+                        <button class="btn btn-danger reservation-submit mt-2" id="five-start" type="button">Cancelar reserva</button>
+                        <button class="btn btn-outline-secondary reservation-submit mt-1" id="five-reset" type="button" hidden>Reiniciar</button>
+                        <div class="prototype-response mt-3" id="five-reservation-response" aria-live="polite">
+                          <strong class="prototype-response-title">Informações</strong>
+                          <span class="prototype-response-message">Reserva ativa. Toque em “Cancelar reserva”.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <nav class="reservation-bottom-nav" aria-label="Navegação do aplicativo">
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Eventos</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Sobre o IFPI</span>
+                    </nav>
+                    <div class="phone-modal" id="five-modal" role="dialog" aria-label="Confirmar cancelamento" hidden>
+                      <div class="phone-modal-box">
+                        <strong>Cancelar reserva?</strong>
+                        <p>Deseja cancelar a reserva da Sala 1 às 10h?</p>
+                        <div class="phone-modal-actions">
+                          <button class="btn btn-outline-secondary btn-sm" id="five-back" type="button">Voltar</button>
+                          <button class="btn btn-danger btn-sm" id="five-confirm" type="button">Confirmar</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 col-xl-5">
+                  <p class="text-center small fw-semibold mb-2">Celular de outro estudante · Consultar horários</p>
+                  <div class="prototype-device reservation-preview" aria-label="Celular de outro estudante: Consultar horários">
+                    <div class="reservation-status-bar">
+                      <span data-server-clock>09:15</span>
+                      <span class="reservation-status-icons" aria-hidden="true">
+                        <svg viewBox="0 0 18 12"><path d="M1 4.5a11 11 0 0 1 16 0M4 7a7 7 0 0 1 10 0M7 9.5a3 3 0 0 1 4 0M9 11h.01" /></svg>
+                        <svg viewBox="0 0 20 12"><path d="M1 3h15v8H1zM18 5v4M4 5h9v4H4z" /></svg>
+                      </span>
+                    </div>
+                    <div class="reservation-brand">
+                      <div class="reservation-institution">
+                        <img src="logo-ifpi.svg" alt="" />
+                        <span><strong>INSTITUTO FEDERAL</strong><small>Piauí</small></span>
+                      </div>
+                      <span class="reservation-slogan">Educação<br />que transforma</span>
+                    </div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="reservation-screen">
+                      <div class="reservation-hero">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>
+                        <span><strong>Consultar horários</strong><small>Conta de outro estudante</small></span>
+                      </div>
+                      <div class="reservation-form">
+                        <div class="cancel-card" id="five-consult-card" data-state="ocupada">
+                          <span class="cancel-card-title">Sala 1 · 10h</span>
+                          <span class="cancel-card-owner">Disponibilidade</span>
+                          <span class="cancel-card-badge" id="five-consult-state">Ocupado</span>
+                        </div>
+                        <button class="btn btn-success reservation-submit mt-2" id="five-consult" type="button">Consultar horários</button>
+                        <div class="prototype-response mt-3" id="five-consult-response" aria-live="polite">
+                          <strong class="prototype-response-title">Informações</strong>
+                          <span class="prototype-response-message">Toque em “Consultar horários” para atualizar.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <nav class="reservation-bottom-nav" aria-label="Navegação do aplicativo">
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z" /></svg>Início</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h7" /></svg>Eventos</span>
+                      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>Sobre o IFPI</span>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+               <div class="alert alert-warning mt-3 mb-2">
+                 <strong>Primeira demonstração a reproduzir · inconsistência esperada</strong>
+                 <p class="mb-0">Ao confirmar o cancelamento, “Minhas reservas” deve indicar cancelada, mas “Consultar horários” ainda mostrará a Sala 1 às 10h como ocupada.</p>
+               </div>
+               <div class="form-check mt-3">
+                 <input class="form-check-input" type="checkbox" id="five-bug" checked />
+                 <label class="form-check-label small" for="five-bug">Reproduzir a falha do primeiro rascunho (a consulta não acompanha o cancelamento)</label>
+              </div>
+              <div class="alert alert-danger mt-3 mb-0" id="five-inconsistency" hidden>
+                <strong>Inconsistência encontrada na primeira demonstração.</strong>
+                <p class="mb-0">“Minhas reservas” indica que a reserva foi cancelada, mas “Consultar horários” ainda mostra a Sala 1 às 10h como ocupado.</p>
+              </div>
+            </div>
+          </article>
+
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <article class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Roteiro dos testes (nos celulares acima)</strong></div>
+                <div class="card-body">
+                  <div class="list-group mb-3">
+                    <div class="list-group-item">
+                      <strong>Caso A · Confirmar</strong>
+                       <p class="small text-body-secondary mb-0">Toque em “Cancelar reserva” e “Confirmar”. Esperado: reserva cancelada no celular de Ana e horário livre no outro celular.</p>
+                    </div>
+                    <div class="list-group-item">
+                      <strong>Caso B · Voltar</strong>
+                      <p class="small text-body-secondary mb-0">Toque em “Cancelar reserva” e “Voltar”. Esperado: reserva continua ativa e horário ocupado no outro celular.</p>
+                    </div>
+                  </div>
+                  <p class="small text-body-secondary mb-0">Critério de conclusão: telas legíveis e os dois casos com o resultado esperado.</p>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Registro dos testes</strong></div>
+                <div class="card-body">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0" id="five-tests-log" aria-live="polite">
+                    <p class="mb-0">Use os celulares: cada ação feita nas telas aparece registrada aqui, com o que foi observado.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <article class="card shadow-sm mt-3">
+            <div class="card-header bg-white"><strong>Ajuste do plano após a falha</strong></div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Product Owner</h3>
+                    <p class="mb-0">Explicou o impacto para quem quer reservar: com a consulta desatualizada, outro estudante não encontrava o horário liberado.</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Scrum Master</h3>
+                    <p class="mb-0">Perguntou o que precisava mudar e como os integrantes poderiam se ajudar na correção.</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Representante dos Developers</h3>
+                      <p class="mb-0">Ajustou o plano: atualizar a consulta junto com o cancelamento, com Ana ajudando a conferir o fluxo e o resultado revisado pelo trio.</p>
+                   </div>
+                 </div>
+               </div>
+              <h3 class="h6 mt-3">Registro do ajuste no plano</h3>
+              <div class="table-responsive">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <tbody>
+                    <tr><th style="width: 28%;">O que vai mudar</th><td>Atualizar “Consultar horários” junto com o cancelamento para mostrar a Sala 1 às 10h como livre.</td></tr>
+                    <tr><th>Quem ajuda a corrigir</th><td>O Scrum Master facilita a conversa; Ana e o Product Owner ajudam a conferir o comportamento esperado.</td></tr>
+                    <tr><th>Quem confere o resultado</th><td>O representante dos Developers executa a correção e o trio confere as duas telas nos casos Confirmar e Voltar.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+             </div>
+           </article>
+
+          <article class="card shadow-sm mt-3">
+            <div class="card-header bg-white"><strong>Parte 4 · Protótipo corrigido e repetição dos testes</strong></div>
+            <div class="card-body">
+              <p class="text-body-secondary">Depois do ajuste, cada caso começa com a reserva de Ana ativa e a Sala 1 às 10h ocupada. As telas abaixo mostram o resultado esperado após cada escolha.</p>
+
+              <h3 class="h6">Caso A · Confirmar</h3>
+              <p class="small text-body-secondary"><strong>Funções:</strong> integrante A representa Ana; integrante B consulta o horário; integrante C simula as respostas do aplicativo.</p>
+              <div class="row g-3 two-screen-grid mb-4">
+                <div class="col-6">
+                  <p class="text-center small fw-semibold mb-2">Minhas reservas · depois de confirmar</p>
+                  <div class="activity-five-test-screen" aria-label="Caso A: Minhas reservas com reserva cancelada">
+                    <div class="test-phone-status">09:15 · IFPI</div>
+                    <div class="test-phone-hero"><strong>Minhas reservas</strong><small>Conta de Ana</small></div>
+                    <div class="test-phone-content"><div class="cancel-card" data-state="cancelada"><span class="cancel-card-title">Sala 1 · 10h</span><span class="cancel-card-owner">Reserva de Ana</span><span class="cancel-card-badge">Cancelada</span></div><div class="prototype-response success mt-2"><strong class="prototype-response-title">Cancelamento confirmado</strong><span class="prototype-response-message">A reserva foi cancelada.</span></div></div>
+                    <div class="test-phone-nav">Início · Reservas · Ajuda</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <p class="text-center small fw-semibold mb-2">Consultar horários · depois de confirmar</p>
+                  <div class="activity-five-test-screen" aria-label="Caso A: consulta mostrando horário livre">
+                    <div class="test-phone-status">09:15 · IFPI</div>
+                    <div class="test-phone-hero"><strong>Consultar horários</strong><small>Outro estudante</small></div>
+                    <div class="test-phone-content"><div class="cancel-card" data-state="livre"><span class="cancel-card-title">Sala 1 · 10h</span><span class="cancel-card-owner">Disponibilidade</span><span class="cancel-card-badge">Livre</span></div><button class="btn btn-primary reservation-submit mt-2" type="button">Reservar</button><div class="prototype-response success mt-2"><strong class="prototype-response-title">Horário disponível</strong><span class="prototype-response-message">A Sala 1 às 10h pode ser reservada.</span></div></div>
+                    <div class="test-phone-nav">Início · Horários · Ajuda</div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="h6">Caso B · Voltar</h3>
+              <p class="small text-body-secondary"><strong>Funções trocadas:</strong> integrante B representa Ana; integrante C consulta o horário; integrante A simula as respostas do aplicativo.</p>
+              <div class="row g-3 two-screen-grid mb-3">
+                <div class="col-6">
+                  <p class="text-center small fw-semibold mb-2">Minhas reservas · depois de voltar</p>
+                  <div class="activity-five-test-screen" aria-label="Caso B: Minhas reservas com reserva ativa">
+                    <div class="test-phone-status">09:15 · IFPI</div>
+                    <div class="test-phone-hero"><strong>Minhas reservas</strong><small>Conta de Ana</small></div>
+                    <div class="test-phone-content"><div class="cancel-card" data-state="reservada"><span class="cancel-card-title">Sala 1 · 10h</span><span class="cancel-card-owner">Reserva de Ana</span><span class="cancel-card-badge">Reserva ativa</span></div><div class="prototype-response mt-2"><strong class="prototype-response-title">Cancelamento desfeito</strong><span class="prototype-response-message">A reserva continua ativa.</span></div></div>
+                    <div class="test-phone-nav">Início · Reservas · Ajuda</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <p class="text-center small fw-semibold mb-2">Consultar horários · depois de voltar</p>
+                  <div class="activity-five-test-screen" aria-label="Caso B: consulta mostrando horário ocupado">
+                    <div class="test-phone-status">09:15 · IFPI</div>
+                    <div class="test-phone-hero"><strong>Consultar horários</strong><small>Outro estudante</small></div>
+                    <div class="test-phone-content"><div class="cancel-card" data-state="ocupada"><span class="cancel-card-title">Sala 1 · 10h</span><span class="cancel-card-owner">Disponibilidade</span><span class="cancel-card-badge">Ocupado</span></div><div class="prototype-response warning mt-2"><strong class="prototype-response-title">Horário ocupado</strong><span class="prototype-response-message">A Sala 1 às 10h continua ocupada.</span></div></div>
+                    <div class="test-phone-nav">Início · Horários · Ajuda</div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="h6">Registro dos resultados</h3>
+              <div class="table-responsive">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <thead><tr><th>Caso</th><th>Minhas reservas</th><th>Consultar horários</th><th>Resultado</th></tr></thead>
+                  <tbody>
+                    <tr><th>Caso A · Confirmar</th><td>Reserva aparece como cancelada.</td><td>Sala 1 às 10h livre e botão Reservar disponível.</td><td><span class="badge text-bg-success">Passou</span></td></tr>
+                    <tr><th>Caso B · Voltar</th><td>Reserva continua ativa.</td><td>Sala 1 às 10h continua ocupada.</td><td><span class="badge text-bg-success">Passou</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-pane fade" id="atividade-6-10" role="tabpanel" aria-labelledby="tab-activity-6-10" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividades 06 a 10</span>
+              <h2 class="h3 mb-1">Eventos do Scrum na prática</h2>
+              <p class="text-body-secondary mb-0">Acompanhamos uma Sprint inteira de reagendamento de reservas, de 06 a 10.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-info" role="note">
+            <strong>Cenário comum · dados de todos os testes</strong>
+             <p class="mb-1">Ana quer trocar a reserva da Sala 1 das 10h para outro horário no mesmo dia, preservando a reserva original quando o novo horário estiver ocupado.</p>
+             <p class="mb-0"><strong>Sala 1:</strong> 10h — reservada por Ana · 11h — livre · 14h — reservada por Bruno.</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>06 · Cerimônias — linha do tempo da Sprint</strong></div>
+            <div class="card-body">
+              <p class="small text-body-secondary mb-2">Papéis na simulação, conforme a aba Equipe:</p>
+              <div class="list-group mb-3" id="activity-six-ten-roles"></div>
+              <p class="text-body-secondary">Semana inteira (segunda a sexta) como Sprint: Planejamento no início, uma Daily em cada dia útil, Review perto do fim e Retrospectiva no encerramento. Encenamos a Daily de quarta-feira.</p>
+              <div class="sprint-timeline mb-3">
+                <div class="sprint-day"><strong>Segunda</strong><span class="sprint-event">Planejamento</span><span class="sprint-event">Daily</span></div>
+                <div class="sprint-day"><strong>Terça</strong><span class="sprint-event">Daily</span></div>
+                <div class="sprint-day sprint-day-highlight"><strong>Quarta</strong><span class="sprint-event">Daily (encenada)</span></div>
+                <div class="sprint-day"><strong>Quinta</strong><span class="sprint-event">Daily</span><span class="sprint-event">Review</span></div>
+                <div class="sprint-day"><strong>Sexta</strong><span class="sprint-event">Daily</span><span class="sprint-event">Retrospectiva</span></div>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Planejamento da Sprint</h3>
+                     <p class="mb-0">O que queremos permitir que Ana faça até o fim da Sprint?</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Reunião Diária</h3>
+                    <p class="mb-0">O que avançamos em relação à meta e o que precisamos ajustar hoje?</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Review da Sprint</h3>
+                     <p class="mb-0">O resultado funciona para Ana e o que faremos a seguir?</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Retrospectiva da Sprint</h3>
+                    <p class="mb-0">Como trabalhamos juntos e o que vamos melhorar no próximo ciclo?</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>07 · Planejamento da Sprint</strong></div>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-lg-5">
+                  <h3 class="h6">Meta da Sprint</h3>
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                     <p class="mb-0">Permitir que Ana troque a Sala 1 das 10h para outro horário livre do mesmo dia, mantendo a reserva original quando o novo horário estiver ocupado.</p>
+                  </div>
+                </div>
+                <div class="col-lg-7">
+                  <h3 class="h6">Pedidos no Product Backlog (capacidade: 5 períodos)</h3>
+                  <div class="table-responsive">
+                    <table class="table table-bordered bg-white align-middle mb-0">
+                      <thead><tr><th>Item</th><th>Comportamento</th><th style="width: 18%;">Períodos</th></tr></thead>
+                      <tbody>
+                        <tr><td><strong>A · Reagendamento básico</strong></td><td>Trocar para um horário livre e preservar a reserva original se o destino estiver ocupado; as duas telas refletem a decisão.</td><td>3</td></tr>
+                        <tr><td><strong>B · Confirmação detalhada</strong></td><td>Mostrar a sala e o novo horário na mensagem de sucesso. Depende do item A.</td><td>1</td></tr>
+                        <tr><td><strong>C · Histórico de alterações</strong></td><td>Mostrar ao estudante as trocas de horário que já fez. Depende do item A.</td><td>2</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Itens selecionados</h3>
+                    <p class="mb-0"><strong>A (3) + B (1) = 4 períodos.</strong> O item A é essencial para a meta e o B melhora a confirmação no mesmo ciclo. <strong>C ficou para depois</strong> porque os 2 períodos restantes não cabem na capacidade (sobra 1 período).</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Plano de trabalho</h3>
+                    <p class="mb-0">Desenhar “Minhas reservas” e “Consultar horários”, representar o botão “Reagendar” e preparar os testes de troca para horário livre e para horário ocupado. O Scrum Master conferiu se o plano cobre as duas situações.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>09 · Reunião Diária (quarta-feira)</strong></div>
+            <div class="card-body">
+              <div class="alert alert-warning" role="note">
+                <strong>Falha observada na verificação das duas telas.</strong>
+                <p class="mb-0">Ao trocar das 10h para as 11h, “Minhas reservas” mostrou 11h, mas “Consultar horários” ainda indicava 10h como ocupado. A correção e a repetição dos testes acrescentam <strong>2 períodos</strong> ao item A (limite total continua em 5).</p>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">O que avançou em relação à meta?</h3>
+                    <p class="mb-0">O rascunho do reagendamento básico já existe e a troca funciona em “Minhas reservas”.</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">O que a falha impede?</h3>
+                    <p class="mb-0">Impede a conferência das duas telas e a repetição dos testes, essenciais para a meta.</p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Que ação deve acontecer agora?</h3>
+                    <p class="mb-0">Corrigir a atualização da consulta junto com o cancelamento e repetir os dois testes antes da Review.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-3">
+                <h3 class="h6">Papéis na encenação da Daily</h3>
+                <p class="small text-body-secondary mb-2">Para a conversa de dois minutos, dois integrantes representam Developers e o terceiro observa. Ao terminar, o trio retoma os papéis originais.</p>
+                <div class="list-group" id="activity-six-ten-daily-roles"></div>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-3">
+                <h3 class="h6">Renegociação da seleção (após a Daily)</h3>
+                <p class="mb-0">Recalculamos: item A passa para 5 períodos e consome a capacidade inteira. <strong>Adiamos o item B</strong> para a próxima Sprint; o item C permanece adiado. Ficou combinado que o representante dos Developers executa a correção e que o Product Owner confere o resultado com o trio. Meta e os dois testes permanecem visíveis.</p>
+              </div>
+              <h3 class="h6">Resultados esperados dos testes</h3>
+              <div class="table-responsive">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                   <thead><tr><th>Ação de Ana</th><th>Minhas reservas</th><th>Consultar horários</th></tr></thead>
+                  <tbody>
+                    <tr><td>Trocar das 10h para as 11h</td><td>A reserva passa para as 11h; 10h fica livre.</td><td>11h fica ocupado e 14h continua ocupado.</td></tr>
+                    <tr><td>Trocar das 10h para as 14h</td><td>A reserva continua às 10h; o app informa que o destino está ocupado.</td><td>10h e 14h continuam ocupados; 11h continua livre.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Protótipo do reagendamento (duas telas)</strong></div>
+            <div class="card-body">
+               <p class="text-body-secondary">Faça os testes direto nos celulares: no de Ana, toque em “Reagendar”, escolha 11h ou 14h e confirme no modal; depois toque em “Consultar horários” no outro celular e confira se as duas telas concordam. Use “Reiniciar” entre os testes.</p>
+              <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-xl-5">
+                   <p class="text-center small fw-semibold mb-2">Celular de Ana · Minhas reservas</p>
+                   <div class="prototype-device reservation-preview has-modal" aria-label="Celular de Ana: Minhas reservas">
+                    <div class="reservation-status-bar"><span data-server-clock>09:15</span></div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="reservation-screen">
+                       <div class="reservation-hero"><span><strong>Minhas reservas</strong><small>Conta de Ana</small></span></div>
+                      <div class="reservation-form">
+                        <div class="cancel-card" id="rs-reservation-card" data-state="reservada">
+                          <span class="cancel-card-title" id="rs-reservation-title">Sala 1 · 10h</span>
+                           <span class="cancel-card-owner">Reserva de Ana</span>
+                          <span class="cancel-card-badge">Reserva ativa</span>
+                        </div>
+                        <button class="btn btn-primary reservation-submit mt-2" id="rs-start" type="button">Reagendar</button>
+                        <div id="rs-picker" hidden>
+                          <p class="small fw-semibold mt-2 mb-1">Escolha o novo horário:</p>
+                          <button class="btn btn-outline-primary reservation-submit" id="rs-to-11" type="button">11h</button>
+                          <button class="btn btn-outline-primary reservation-submit mt-1" id="rs-to-14" type="button">14h</button>
+                        </div>
+                        <button class="btn btn-outline-secondary reservation-submit mt-1" id="rs-reset" type="button">Reiniciar</button>
+                        <div class="prototype-response mt-3" id="rs-reservation-response" aria-live="polite">
+                          <strong class="prototype-response-title">Informações</strong>
+                          <span class="prototype-response-message">Reserva da Sala 1 às 10h. Toque em “Reagendar”.</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="phone-modal" id="rs-modal" role="dialog" aria-label="Confirmar reagendamento" hidden>
+                      <div class="phone-modal-box">
+                        <strong>Reagendar reserva?</strong>
+                        <p id="rs-modal-text">Deseja trocar a reserva da Sala 1 das 10h para as 11h?</p>
+                        <div class="phone-modal-actions">
+                          <button class="btn btn-outline-secondary btn-sm" id="rs-back" type="button">Voltar</button>
+                          <button class="btn btn-primary btn-sm" id="rs-confirm" type="button">Confirmar</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6 col-xl-5">
+                  <p class="text-center small fw-semibold mb-2">Celular de outro estudante · Consultar horários</p>
+                  <div class="prototype-device reservation-preview" aria-label="Celular de outro estudante: Consultar horários">
+                    <div class="reservation-status-bar"><span data-server-clock>09:15</span></div>
+                    <div class="reservation-ribbon" aria-hidden="true"></div>
+                    <div class="reservation-screen">
+                      <div class="reservation-hero"><span><strong>Consultar horários</strong><small>Sala 1 · 10/11</small></span></div>
+                      <div class="reservation-form">
+                        <div class="cancel-card" id="rs-slot-10" data-state="ocupada"><span class="cancel-card-title">10h</span><span class="cancel-card-badge">Ocupado</span></div>
+                        <div class="cancel-card mt-1" id="rs-slot-11" data-state="livre"><span class="cancel-card-title">11h</span><span class="cancel-card-badge">Livre</span></div>
+                        <div class="cancel-card mt-1" id="rs-slot-14" data-state="ocupada"><span class="cancel-card-title">14h</span><span class="cancel-card-badge">Ocupado</span></div>
+                        <button class="btn btn-success reservation-submit mt-2" id="rs-consult" type="button">Consultar horários</button>
+                        <div class="prototype-response mt-3" id="rs-consult-response" aria-live="polite">
+                          <strong class="prototype-response-title">Informações</strong>
+                          <span class="prototype-response-message">Toque em “Consultar horários” para atualizar.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="rs-bug" />
+                <label class="form-check-label small" for="rs-bug">Reproduzir a falha da Daily (a consulta continua mostrando 10h ocupado após a troca para 11h)</label>
+              </div>
+              <div class="alert alert-danger mt-3" id="rs-inconsistency" hidden>
+                <strong>Inconsistência entre as telas.</strong>
+                <p class="mb-0">“Minhas reservas” mostra 11h, mas “Consultar horários” ainda indica 10h como ocupado.</p>
+              </div>
+              <div class="row g-3 mt-1">
+                <div class="col-lg-6">
+                  <div class="list-group">
+                    <div class="list-group-item"><strong>Teste 1 · 10h → 11h</strong><p class="small text-body-secondary mb-0">Esperado: reserva em 11h; consulta com 10h livre, 11h e 14h ocupados.</p></div>
+                    <div class="list-group-item"><strong>Teste 2 · 10h → 14h</strong><p class="small text-body-secondary mb-0">Esperado: reserva continua às 10h; app informa destino ocupado; consulta com 10h e 14h ocupados, 11h livre.</p></div>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary mb-0" id="rs-log" aria-live="polite">
+                    <p class="mb-0">Cada ação feita nos celulares aparece registrada aqui, com o que foi observado.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>08 · Review da Sprint</strong></div>
+            <div class="card-body">
+              <p class="text-body-secondary">Demonstramos a troca para as 11h e a tentativa de troca para as 14h, explicando com as duas telas o que acontece com a reserva original. O reagendamento básico só é considerado <strong>concluído</strong> se, na apresentação, os dois testes (10h→11h e 10h→14h) forem observados com o resultado esperado.</p>
+              <div class="row g-3 mb-3">
+                <div class="col-lg-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Feedback do estudante (parte interessada)</h3>
+                    <p class="mb-0">“Eu vi que a reserva foi alterada, mas tive de abrir Minhas reservas de novo para conferir qual ficou sendo o horário. Um lembrete também me ajudaria a não esquecer.”</p>
+                    <p class="small text-body-secondary mt-2 mb-0"><strong>Pergunta do Product Owner:</strong> Em que momento a dúvida apareceu — foi logo depois de confirmar a troca, ao ver a mensagem “Reserva alterada” sem os dados?</p>
+                    <p class="small mb-0"><strong>Resposta simulada:</strong> Sim, a mensagem não dizia a sala nem o novo horário; precisei voltar para a tela anterior.</p>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Decisão sobre o Product Backlog</h3>
+                    <p class="mb-0"><strong>Primeira pendência:</strong> item B (confirmação detalhada — mostrar sala e novo horário), pois resolve diretamente a dúvida relatada. <strong>O lembrete entra no Product Backlog agora</strong> como pedido novo, já que o estudante citou uma necessidade real e o aplicativo já envia notificações — será refinado antes de entrar numa Sprint. <strong>O histórico (item C)</strong> permanece atrás deles por menor impacto imediato. Se um pedido já existir no backlog, atualizamos o item existente em vez de duplicar.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm">
+            <div class="card-header bg-white"><strong>10 · Retrospectiva da Sprint</strong></div>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Dificuldade e prática que ajudou</h3>
+                     <p class="mb-0"><strong>Dificuldade:</strong> o primeiro rascunho atualizava a reserva de Ana, mas a consulta mantinha o horário errado. <strong>Prática que ajudou:</strong> quando o trio conferiu as duas telas juntos, conseguiu localizar a inconsistência.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Classificação dos dois assuntos</h3>
+                    <p class="mb-0"><strong>“Mostrar a sala e o novo horário na confirmação”</strong> → é sobre o produto, tratado na Review e registrado no Product Backlog. <strong>“Conferir as telas em conjunto antes da demonstração”</strong> → é sobre a forma de trabalhar, tratado aqui na Retrospectiva.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <h3 class="h6">Ação de melhoria verificável para a próxima Sprint</h3>
+                <p class="mb-0">“Vamos <strong>conferir as duas telas em conjunto antes de cada demonstração</strong>. O <strong>representante dos Developers</strong> vai combinar a execução até <strong>o dia da Review</strong>. Vamos verificar se ajudou olhando <strong>o registro da conferência das telas anexado a cada item demonstrado</strong>.”</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-pane fade" id="atividade-11" role="tabpanel" aria-labelledby="tab-activity-11" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividade 11</span>
+              <h2 class="h3 mb-1">Product Backlog</h2>
+              <p class="text-body-secondary mb-0">Transformamos relatos em requisitos testáveis, ordenamos o backlog e montamos um Sprint Backlog.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-info" role="note">
+            <strong>Itens em aberto no início</strong>
+            <p class="mb-0"><strong>PB-01</strong> — Mostrar a sala e o novo horário na confirmação de reagendamento (1 período) · <strong>PB-02</strong> — Histórico de reagendamentos (2 períodos).</p>
+          </div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Decisão para cada um dos cinco relatos</strong></div>
+            <div class="card-body">
+              <p class="small text-body-secondary mb-2">Papéis na simulação, conforme a aba Equipe:</p>
+              <div class="list-group mb-3" id="activity-eleven-roles"></div>
+              <div class="table-responsive">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <thead><tr><th style="width: 8%;">Relato</th><th style="width: 26%;">Problema ou necessidade</th><th style="width: 28%;">Encaminhamento</th><th>Justificativa</th></tr></thead>
+                  <tbody>
+                     <tr><td><strong>R1 · Ana</strong></td><td>Depois de reagendar, só apareceu “Reserva alterada”; precisou abrir “Minhas reservas” para confirmar.</td><td><strong>Refinar item existente → PB-01</strong></td><td>O item já prevê mostrar os dados na confirmação; o relato reforça a necessidade e não cria item novo.</td></tr>
+                    <tr><td><strong>R2 · Bruno</strong></td><td>Esqueceu o novo horário depois da troca; quer um lembrete antes da reserva.</td><td><strong>Propor item novo → PB-L (lembrete)</strong></td><td>O aplicativo já envia notificações e a biblioteca definiu: 30 minutos antes do horário vigente. É uma capacidade nova de software.</td></tr>
+                    <tr><td><strong>R3 · Júlia</strong></td><td>Ao consultar uma sala, aparecem muitos horários ocupados; quer ver só os que pode reservar.</td><td><strong>Propor item novo → PB-F (filtro)</strong></td><td>É uma opção nova na consulta; a visualização completa continua disponível.</td></tr>
+                    <tr><td><strong>R4 · Equipe</strong></td><td>Conferir em dupla as telas antes de demonstrar ajudou a achar uma divergência.</td><td><strong>Melhoria da forma de trabalhar</strong></td><td>Não é comportamento do aplicativo; o time acompanha a ação nas Retrospectivas e no registro da conferência antes das demonstrações.</td></tr>
+                    <tr><td><strong>R5 · Coordenação</strong></td><td>“A tela precisa ficar mais moderna” — sem dificuldade explicada.</td><td><strong>Pedir esclarecimento</strong></td><td>Pergunta registrada: <em>“Que dificuldade você observa hoje na tela e o que ficaria mais fácil de usar?”</em> Sem isso, não dá para escrever um comportamento verificável. Hipótese do trio (a ser confirmada): melhorar a legibilidade dos horários.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Fichas do Product Backlog</strong></div>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-lg-4">
+                  <div class="story-card h-100">
+                    <h3 class="story-id">PB-01 · Conferir os dados do reagendamento confirmado</h3>
+                     <p class="story-field"><strong>Origem e valor:</strong> relato R1 (Ana); evita abrir outra tela para confirmar a troca.</p>
+                    <p class="story-field"><strong>Requisito funcional:</strong> Após reagendar com sucesso, o aplicativo deve exibir a sala e o novo horário na confirmação.</p>
+                     <p class="story-field"><strong>Critério 1:</strong> Ana troca a Sala 1 das 10h para as 11h e a confirmação mostra “Sala 1” e “11h”.</p>
+                    <p class="story-field"><strong>Critério 2:</strong> Se o destino estiver ocupado, o app informa a indisponibilidade e mantém a reserva original, sem confirmação de sucesso.</p>
+                    <p class="story-field mb-0"><strong>Estimativa:</strong> 1 período · <strong>Dúvida:</strong> nenhuma.</p>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="story-card h-100">
+                    <h3 class="story-id">PB-L · Receber lembrete antes do horário vigente</h3>
+                    <p class="story-field"><strong>Origem e valor:</strong> relato R2 (Bruno); evita esquecer o horário e perder a reserva.</p>
+                    <p class="story-field"><strong>Requisito funcional:</strong> O aplicativo deve enviar uma notificação 30 minutos antes do horário vigente de uma reserva ativa.</p>
+                    <p class="story-field"><strong>Critério 1:</strong> Reserva das 10h sem alteração: notificação única às 9h30 com sala, data e horário vigentes.</p>
+                    <p class="story-field"><strong>Critério 2:</strong> Reserva cancelada antes do envio: nenhuma notificação é enviada.</p>
+                    <p class="story-field mb-0"><strong>Estimativa:</strong> 2 períodos · <strong>Dúvida:</strong> confirmar com a biblioteca o canal da notificação (presumimos push no app).</p>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="story-card h-100">
+                    <h3 class="story-id">PB-F · Filtrar horários livres na consulta</h3>
+                    <p class="story-field"><strong>Origem e valor:</strong> relato R3 (Júlia); reserva sem varrer horários ocupados.</p>
+                    <p class="story-field"><strong>Requisito funcional:</strong> A consulta deve permitir ver somente os horários livres da sala e data escolhidas, mantendo a lista completa disponível.</p>
+                    <p class="story-field"><strong>Critério 1:</strong> Com filtro em 10/11, a lista mostra apenas as 11h.</p>
+                    <p class="story-field"><strong>Critério 2:</strong> Quando todos os horários estão ocupados (12/11), o app informa que não há horários livres.</p>
+                    <p class="story-field mb-0"><strong>Estimativa:</strong> 1 período · <strong>Dúvida:</strong> nenhuma.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <p class="mb-0"><strong>PB-02 (registro):</strong> mantido com a descrição inicial — “Mostrar ao estudante o histórico de reagendamentos”, 2 períodos — e será detalhado em um refinamento posterior.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Product Backlog ordenado</strong></div>
+            <div class="card-body">
+              <h3 class="h6">Meta do Produto</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-3">
+                <p class="mb-0">Ajudar os estudantes a usar as salas de estudo com clareza: cada reserva confirmada, cada horário certo e a consulta sempre útil.</p>
+              </div>
+              <ol class="list-group list-group-numbered mb-3">
+                 <li class="list-group-item"><div class="backlog-item-content"><strong>PB-01 · Conferir os dados do reagendamento confirmado (1 período)</strong><p class="small text-body-secondary mt-1 mb-0">Primeiro porque resolve a dúvida imediata de Ana com o menor esforço e não depende de mais nada.</p></div></li>
+                <li class="list-group-item"><div class="backlog-item-content"><strong>PB-L · Receber lembrete antes do horário vigente (2 períodos)</strong><p class="small text-body-secondary mt-1 mb-0">Segundo porque evita um problema recorrente (esquecer o horário) e o app já envia notificações — só falta a regra dos 30 minutos.</p></div></li>
+                <li class="list-group-item"><div class="backlog-item-content"><strong>PB-F · Filtrar horários livres na consulta (1 período)</strong><p class="small text-body-secondary mt-1 mb-0">Depois porque facilita a consulta, mas não afeta reservas já feitas.</p></div></li>
+                <li class="list-group-item"><div class="backlog-item-content"><strong>PB-02 · Histórico de reagendamentos (2 períodos)</strong><p class="small text-body-secondary mt-1 mb-0">Por último porque é conforto informativo; com PB-01 e PB-L atendidos, a dúvida principal já está resolvida.</p></div></li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Sprint Backlog (capacidade: 3 períodos)</strong></div>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Meta da Sprint</h3>
+                    <p class="mb-0">Permitir que quem acaba de reagendar veja na hora os dados da reserva alterada e receba um lembrete do horário certo.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Itens selecionados · total estimado</h3>
+                    <p class="mb-0"><strong>PB-01 (1) + PB-L (2) = 3 períodos</strong> — capacidade exata. Contribuem para a meta: PB-01 tira a dúvida imediata da troca; PB-L evita esquecer o horário novo. <strong>Ficaram de fora: PB-F</strong> (não cabe mais nenhum período e não trata da dúvida pós-reagendamento) <strong>e PB-02</strong> (maior e menor impacto). Dúvida que não impediu a seleção: canal da notificação do PB-L.</p>
+                  </div>
+                </div>
+              </div>
+              <h3 class="h6">Plano dos Developers</h3>
+              <div class="table-responsive mb-3">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <thead><tr><th style="width: 12%;">ID</th><th style="width: 44%;">Ação do plano</th><th>Resultado que a ação produz</th></tr></thead>
+                  <tbody>
+                    <tr><td rowspan="3"><strong>PB-01</strong></td><td>Desenhar a tela de confirmação com sala e novo horário.</td><td>Rascunho da mensagem exibida após a troca.</td></tr>
+                    <tr><td>Simular a troca da Sala 1 das 10h para as 11h.</td><td>Registro do que aparece na confirmação.</td></tr>
+                    <tr><td>Simular a tentativa de troca para horário ocupado.</td><td>Confirmação de que a reserva original é preservada.</td></tr>
+                    <tr><td rowspan="3"><strong>PB-L</strong></td><td>Descrever a regra dos 30 minutos e a mensagem (sala, data, horário vigentes).</td><td>Especificação do envio para o caso sem alteração.</td></tr>
+                    <tr><td>Simular os casos: sem alteração, reagendada e cancelada.</td><td>Registro das notificações observadas em cada caso.</td></tr>
+                    <tr><td>Conferir com o Product Owner os critérios de aceitação.</td><td>Lista de critérios prontos para o teste.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3 class="h6">Evidência do teste simulado</h3>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                     <p class="mb-0"><strong>Caso executado (PB-01):</strong> Ana tem a Sala 1 em 10/11 às 10h, 11h livre; confirma a troca para as 11h. <strong>Esperado:</strong> confirmação com “Sala 1” e “11h”. <strong>Observado:</strong> a preencher ao vivo na apresentação, simulando a resposta do aplicativo. <strong>Resultado:</strong> Passou se a confirmação mostrar “Sala 1” e “11h”; Falhou caso contrário.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm">
+            <div class="card-header bg-white"><strong>Informação nova · a data na confirmação</strong></div>
+            <div class="card-body">
+              <div class="alert alert-warning">
+                 <strong>Ana pode ter reservas em dias diferentes no mesmo horário.</strong>
+                <p class="mb-0">Ela pediu que a confirmação do reagendamento também informe a <strong>data</strong>. O representante dos Developers avaliou: a estimativa de PB-01 continua em <strong>1 período</strong>.</p>
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">O que mudou</h3>
+                     <p class="mb-0"><strong>Requisito de PB-01:</strong> “Após reagendar com sucesso, o aplicativo deve exibir a sala, a <strong>data</strong> e o novo horário da reserva alterada.” <strong>Novo critério:</strong> com duas reservas da Sala 1 às 10h (10/11 e 12/11), Ana muda só a de 10/11 para as 11h e a confirmação mostra “Sala 1, 10/11, 11h” — reconhecendo qual reserva mudou.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Efeito no Sprint Backlog</h3>
+                    <p class="mb-0">PB-01 <strong>está selecionado</strong>: ajustamos a ação do plano para “desenhar a confirmação com sala, data e novo horário” e o teste passa a usar as duas datas. A Meta da Sprint continua atendida — os dados da reserva alterada ficam visíveis na hora. O mesmo ID foi mantido.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-pane fade" id="atividade-12" role="tabpanel" aria-labelledby="tab-activity-12" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Atividade 12</span>
+              <h2 class="h3 mb-1">User Stories</h2>
+              <p class="text-body-secondary mb-0">Escrevemos, refinamos e testamos duas histórias: filtro de horários e lembrete.</p>
+            </div>
+            <span class="badge text-bg-light border text-dark">Respostas do grupo</span>
+          </div>
+
+          <div class="alert alert-info" role="note">
+            <strong>Papéis e tempo</strong>
+            <p class="mb-0">Um integrante atua como Product Owner, outro como Scrum Master e o terceiro representa os Developers — no nosso trio, os papéis giram entre as etapas, conforme a aba Equipe. As cinco etapas levam de 90 a 110 minutos e a apresentação de 6 a 8 minutos.</p>
+          </div>
+
+          <p class="small text-body-secondary mb-2">Papéis por etapa, conforme a aba Equipe:</p>
+          <div class="list-group mb-4" id="activity-twelve-roles"></div>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Etapa 1 · A história do filtro (relato de Júlia)</strong></div>
+            <div class="card-body">
+              <div class="story-card mb-3">
+                <h3 class="story-id">PB-F · Ver só os horários que posso reservar</h3>
+                <p class="story-field"><strong>Narrativa:</strong> Como estudante que consulta uma sala, quero filtrar a lista para ver apenas os horários livres, para reservar sem abrir cada horário ocupado.</p>
+                <p class="story-field mb-0"><strong>Benefício:</strong> reservar mais rápido, sem varrer horários que não pode usar — mantendo a opção de ver a lista completa.</p>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Pergunta de refinamento 1 · como voltar à consulta completa?</h3>
+                    <p class="mb-0"><strong>Decisão:</strong> o filtro é um alternador — “Somente livres” ligado/desligado. Desligado, a lista volta a mostrar todos os horários da sala e data.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Pergunta de refinamento 2 · e quando tudo está ocupado?</h3>
+                    <p class="mb-0"><strong>Decisão:</strong> com o filtro ligado e nenhum horário livre, o app mostra “Não há horários livres nesta data” e sugere consultar outra data — não fica com a tela vazia.</p>
+                  </div>
+                </div>
+              </div>
+              <h3 class="h6">Critérios de aceitação</h3>
+              <ul class="small mb-3">
+                <li><strong>CA-01:</strong> Com o filtro ativo em 10/11, a lista exibe apenas as 11h.</li>
+                <li><strong>CA-02:</strong> Ao desligar o filtro, a lista volta a exibir todos os horários (10h, 11h e 14h).</li>
+              </ul>
+              <h3 class="h6">Cenários de teste (Dado · Quando · Então)</h3>
+              <div class="table-responsive mb-3">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <thead><tr><th style="width: 10%;">Caso</th><th>Vínculo</th><th>Dado</th><th>Quando</th><th>Então</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>CT-F1</strong></td><td>PB-F · CA-01</td><td>Sala 1 em 10/11 com 10h ocupado, 11h livre e 14h ocupado; filtro “Somente livres” desligado.</td><td>O estudante liga o filtro.</td><td>A lista mostra apenas as 11h.</td></tr>
+                    <tr><td><strong>CT-F2</strong></td><td>PB-F · CA-01</td><td>Sala 1 em 12/11 com todos os horários ocupados; filtro ligado.</td><td>O estudante consulta a data com o filtro ativo.</td><td>Aparece “Não há horários livres nesta data” e nenhuma linha de horário ocupado.</td></tr>
+                    <tr><td><strong>CT-F3</strong></td><td>PB-F · CA-02</td><td>Sala 1 em 10/11 com o filtro ligado mostrando só as 11h.</td><td>O estudante desliga o filtro.</td><td>A lista completa volta: 10h, 11h e 14h com seus estados.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <p class="mb-0"><strong>Revisão INVEST — melhoria feita:</strong> a primeira frase era “quero ver só os horários livres”, com perfil genérico e resultado vago. <strong>I</strong> (independente): o filtro pode ser entregue sem o lembrete. <strong>N</strong> (negociável): o time pode discutir o formato do alternador. <strong>V</strong> (valioso): Júlia reserva sem varrer ocupados. <strong>E</strong> (estimável): 1 período, escopo fechado. <strong>S</strong> (pequena): cabe numa Sprint. <strong>T</strong> (testável): CT-F1 a CT-F3 comprovam. <strong>Melhoria registrada:</strong> a narrativa ganhou perfil (“estudante que consulta uma sala”), benefício explícito e a regra do modo vazio.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Etapa 2 · A história do lembrete (relato de Bruno)</strong></div>
+            <div class="card-body">
+              <div class="story-card mb-3">
+                <h3 class="story-id">PB-L · Lembrete que acompanha a reserva</h3>
+                <p class="story-field"><strong>Narrativa:</strong> Como estudante que reagenda salas, quero receber um lembrete do horário vigente da minha reserva, para não esquecer quando ir à biblioteca.</p>
+                <p class="story-field mb-0"><strong>Benefício:</strong> não perder a reserva por esquecimento, mesmo depois de trocar o horário.</p>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Decisões de escopo</h3>
+                    <p class="mb-0">Envio: <strong>30 minutos antes do horário vigente</strong> de cada reserva ativa, com sala, data e horário vigentes. Trocas e cancelamentos acontecem antes do envio. <strong>Fora do recorte:</strong> e-mail, preferências individuais e alterações feitas depois de um lembrete já enviado.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Dependência e dúvida</h3>
+                    <p class="mb-0"><strong>Dependência:</strong> o serviço de notificações do aplicativo (já existe). <strong>Dúvida real de projeto:</strong> o que acontece se o estudante estiver com o app fechado — presumimos push na hora; precisa ser confirmado com a biblioteca.</p>
+                  </div>
+                </div>
+              </div>
+              <h3 class="h6">Critérios de aceitação</h3>
+              <ul class="small mb-3">
+                <li><strong>CA-01:</strong> Reserva sem alteração recebe uma única notificação 30 minutos antes, com sala, data e horário vigentes.</li>
+                <li><strong>CA-02:</strong> Se a reserva foi reagendada antes do envio, a notificação do horário antigo não sai e sai apenas a do novo horário.</li>
+                <li><strong>CA-03:</strong> Se a reserva foi cancelada antes do envio, nenhum lembrete é enviado.</li>
+              </ul>
+              <h3 class="h6">Cenários iniciais (Sala 1 · Bruno · 10/11 às 10h, destino 11h livre)</h3>
+              <div class="table-responsive">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <thead><tr><th style="width: 10%;">Caso</th><th>Evento antes do envio</th><th>Dado</th><th>Quando</th><th>Então</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>CT-L1</strong></td><td>Bruno mantém a reserva das 10h.</td><td>Reserva ativa da Sala 1 em 10/11 às 10h, ainda sem envio.</td><td>Chega 9h30.</td><td>Sai exatamente uma notificação: “Sala 1, 10/11, 10h”.</td></tr>
+                    <tr><td><strong>CT-L2</strong></td><td>Às 8h50, Bruno confirma a troca para as 11h.</td><td>Reserva ativa em 10/11 às 10h, destino 11h livre, ainda sem envio.</td><td>Chegam 9h30 (horário antigo) e 10h30 (novo).</td><td>Nada sai às 9h30; sai uma única notificação às 10h30 com “Sala 1, 10/11, 11h”.</td></tr>
+                    <tr><td><strong>CT-L3</strong></td><td>Às 8h50, Bruno cancela a reserva das 10h.</td><td>Reserva cancelada antes do envio.</td><td>Chega 9h30.</td><td>Nenhuma notificação é enviada.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Etapa 3 · A nova regra: troca com menos de 30 minutos</strong></div>
+            <div class="card-body">
+              <div class="alert alert-warning">
+                <strong>Nova informação da biblioteca.</strong>
+                <p class="mb-0">Uma troca pode deixar menos de 30 minutos até o novo horário. Se confirmada antes do início e ainda sem envio, o lembrete sai <strong>imediatamente após a troca</strong>; se faltarem <strong>exatamente 30 minutos</strong>, vale a regra dos 30 minutos. Em ambos os casos, <strong>apenas uma notificação</strong>, referente ao novo horário.</p>
+              </div>
+              <h3 class="h6">Dois testes de limite (Sala 1 · 10/11 · reserva de Bruno às 12h sem lembrete · destino 11h livre)</h3>
+              <div class="table-responsive mb-3">
+                <table class="table table-bordered bg-white align-middle mb-0">
+                  <thead><tr><th style="width: 14%;">Caso</th><th>Ação</th><th>Então (horário e conteúdo)</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>CT-L4 · faltam 30 min</strong></td><td>Bruno confirma às 10h30 a troca para as 11h.</td><td>Notificação enviada às 10h30, uma única vez, com “Sala 1, 10/11, 11h”. Às 11h30 (horário do lembrete original das 12h) <strong>nada é enviado</strong>.</td></tr>
+                    <tr><td><strong>CT-L5 · faltam 29 min</strong></td><td>Bruno confirma às 10h31 a troca para as 11h.</td><td>Notificação enviada imediatamente (às 10h31), uma única vez, com “Sala 1, 10/11, 11h”. Às 11h30 <strong>nada é enviado</strong>.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Ficha atualizada (mesmo ID)</h3>
+                    <p class="mb-0">Novo critério de horário: <strong>CA-04</strong> — “Se a troca confirmada deixar menos de 30 minutos para o novo horário e ainda não houver envio, o lembrete sai imediatamente após a troca; se faltarem exatamente 30 minutos, sai aos 30 minutos. Sempre uma única notificação do novo horário.”</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">INVEST reavaliado · mantida na mesma história</h3>
+                    <p class="mb-0">A mudança é uma regra de horário do <strong>mesmo</strong> comportamento (envio do lembrete), sem nova interface nem dependência: cabe na mesma história. <strong>E</strong> permanece verdadeiro com os dois limites definidos; <strong>T</strong> ganha CT-L4 e CT-L5. Dividir criaria duas partes com a mesma dependência do serviço de notificação, sem benefício para o estudante.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <h3 class="h6">Trecho do Sprint Backlog (lembrete selecionado)</h3>
+                <p class="mb-0"><strong>Meta da Sprint:</strong> “Fazer com que Bruno receba um único lembrete do horário certo, mesmo depois de trocar ou cancelar.” <strong>Item:</strong> PB-L. <strong>Tarefas:</strong> (1) ajustar a regra de envio para trocas com menos de 30 minutos — produz o código da nova regra; (2) montar a mensagem com sala, data e horário vigentes — produz o texto exibido na notificação; (3) repetir os testes de reagendamento e cancelamento após a mudança — produz o registro confirmando que CT-L1 a CT-L5 passam.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm mb-4">
+            <div class="card-header bg-white"><strong>Etapa 4 · Evidências, testes e Definição de Pronto</strong></div>
+            <div class="card-body">
+              <div class="alert alert-secondary">
+                <strong>Definição de Pronto da simulação:</strong> item pronto quando os testes dos critérios de aceitação e os testes de regressão acordados passarem, outro integrante revisar a mudança e o trio registrar os resultados.
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-lg-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-white"><strong>Execução do teste do lembrete (encenada · resultados fornecidos no caderno)</strong></div>
+                    <div class="card-body">
+                      <p class="small text-body-secondary">Uma pessoa descreve a ação, outra simula as notificações e a terceira registra a diferença entre o esperado e o observado.</p>
+                      <div class="list-group mb-3">
+                        <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                          <div><strong>CT-L1 · sem alteração</strong><p class="small text-body-secondary mb-0">Esperado: 1 notificação às 9h30.</p></div>
+                          <span class="badge text-bg-success">Passou</span>
+                        </div>
+                        <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                          <div><strong>CT-L2 · reagendada</strong><p class="small text-body-secondary mb-0">Esperado: só a nova, às 10h30.</p></div>
+                          <span class="badge text-bg-danger">Falhou</span>
+                        </div>
+                        <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                          <div><strong>CT-L3 · cancelada</strong><p class="small text-body-secondary mb-0">Esperado: nenhuma notificação.</p></div>
+                          <span class="badge text-bg-secondary">Não executado</span>
+                        </div>
+                        <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                          <div><strong>CT-L4 e CT-L5 · limites</strong><p class="small text-body-secondary mb-0">Esperado: envio no horário certo, uma única vez.</p></div>
+                          <span class="badge text-bg-secondary">Não executado</span>
+                        </div>
+                      </div>
+                      <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                        <p class="mb-0"><strong>Observado em CT-L2:</strong> saiu notificação às 9h30 (horário antigo) e às 10h30 (novo) — <strong>duas</strong> notificações. <strong>Falha vinculada a CA-02</strong>: a notificação do horário antigo não deveria sair.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-6">
+                  <div class="card h-100">
+                    <div class="card-header bg-white"><strong>Decisão sobre o Pronto de cada item</strong></div>
+                    <div class="card-body">
+                      <h3 class="h6">Filtro de horários (PB-F)</h3>
+                      <p class="small">Testaram: filtro em 10/11 exibiu só as 11h; em 12/11 exibiu a mensagem de falta de horários livres; retorno à lista completa e bloqueio de reservas em horários ocupados passaram; há registro dos testes. <strong>Verificação que falta:</strong> a <strong>conferência por outro integrante</strong> — com ela pendente, o item ainda <strong>não está pronto</strong> pela DoD.</p>
+                      <h3 class="h6">Lembrete (PB-L)</h3>
+                      <p class="small">Fluxo sem alteração passou, mas CT-L2 falhou e CT-L3, CT-L4 e CT-L5 não foram executados. <strong>Não está pronto:</strong> critérios incompletos e uma falha em CA-02. <strong>Tarefa de correção proposta:</strong> “Ajustar o gatilho do envio para considerar a data/horário vigentes após trocas”. <strong>Sequência de testes para confirmar:</strong> repetir CT-L2 (deve sair só a nova), depois CT-L1 (regressão do que já passava), depois CT-L3, CT-L4 e CT-L5.</p>
+                      <h3 class="h6">Teste de regressão escolhido</h3>
+                      <p class="small mb-0">Repetir <strong>CT-01 de PB-01</strong> (confirmação exibe os dados corretos após a troca) — é relevante porque a correção do lembrete mexe no fluxo de reagendamento, exatamente o comportamento que PB-01 garante; se a correção quebrar a confirmação, queremos saber agora.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card shadow-sm">
+            <div class="card-header bg-white"><strong>Etapa 5 · O que entregamos</strong></div>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Fichas e cenários</h3>
+                    <p class="mb-0">As duas fichas de história (PB-F e PB-L) com decisões de refinamento, critérios numerados (CA-01 a CA-04) e revisão INVEST — para o lembrete, com o que mudou após a regra nova. Os <strong>oito cenários</strong>: CT-F1–F3 (filtro), CT-L1–L3 (lembrete inicial) e CT-L4–L5 (limite).</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="answer-message alert alert-light border-start border-4 border-primary h-100 mb-0">
+                    <h3 class="h6">Sprint Backlog, teste e Pronto</h3>
+                    <p class="mb-0">O trecho do Sprint Backlog do lembrete (meta + 3 tarefas ligadas a PB-L), o registro do teste encenado (CT-L2 falhou por causa de CA-02) e a decisão sobre o Pronto das duas histórias: filtro pendente de revisão; lembrete com falha e casos por executar.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="answer-message alert alert-light border-start border-4 border-primary mb-0">
+                <h3 class="h6">Como dividimos a apresentação (6 a 8 minutos)</h3>
+                <p class="mb-0">O Product Owner explica a necessidade e uma decisão de recorte (o que ficou fora do lembrete). O representante dos Developers mostra a ligação entre um critério, um cenário e a tarefa correspondente (CA-02 → CT-L2 → tarefa de correção). O Scrum Master explica como tratamos a mudança de regra e por que cada item pode ou não ser considerado pronto na simulação.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="tab-pane fade" id="integrantes" role="tabpanel" aria-labelledby="tab-team" tabindex="0">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+            <div>
+              <span class="badge text-bg-primary mb-2">Equipe</span>
+              <h2 class="h3 mb-1">Integrantes e papéis</h2>
+              <p class="text-body-secondary mb-0">Cadastramos os nomes uma vez e acompanhamos a troca de responsabilidades.</p>
+            </div>
+            <span class="badge text-bg-secondary" id="badge-team">A preencher</span>
+          </div>
+
+          <article class="card shadow-sm">
+            <div class="card-header bg-white"><strong>Nossa equipe</strong></div>
+            <div class="card-body">
+              <p class="text-body-secondary">O grupo tem <strong>3 integrantes</strong> e as atividades são em trio. Em cada rodada, cada integrante assume um papel e os papéis giram na rodada seguinte, para que todos vivenciem Product Owner, Scrum Master e Developers.</p>
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label" for="member-1">Integrante 1</label><input class="form-control" id="member-1" type="text" value="Gabriel Henrique Soares Bezerra Pereira" placeholder="Nome completo" /></div>
+                <div class="col-md-6"><label class="form-label" for="member-2">Integrante 2</label><input class="form-control" id="member-2" type="text" value="Valdeney Sousa" placeholder="Nome completo" /></div>
+                <div class="col-md-6"><label class="form-label" for="member-3">Integrante 3</label><input class="form-control" id="member-3" type="text" value="JOSE EWERTON DA CRUZ DE ARAUJO SANTOS" placeholder="Nome completo" /></div>
+              </div>
+              <div class="d-flex align-items-center gap-3 mt-3">
+                <button class="btn btn-primary" id="save-team" type="button">Salvar equipe</button>
+                <span class="small text-body-secondary" id="save-status" aria-live="polite">Os nomes ficam salvos neste navegador.</span>
+              </div>
+              <h3 class="h5 mt-4">Troca de papéis</h3>
+              <p class="small text-body-secondary">Usamos essa sequência na segunda rodada da Atividade 01 e na nova decisão da Atividade 03.</p>
+              <div class="list-group" id="roles-table"></div>
+            </div>
+          </article>
+        </section>
+      </div>
+
+
+        </main>
+
+    <footer class="border-top mt-5 py-3">
+      <div class="container small text-body-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>Scrum Lab · Engenharia de Software</span>
+        <span>Atividades 01 a 12 · Equipe</span>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

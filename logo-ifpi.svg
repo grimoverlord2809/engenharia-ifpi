@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 194" role="img" aria-labelledby="title desc">
+  <title id="title">Logo do Instituto Federal do Piauí</title>
+  <desc id="desc">Círculo vermelho e blocos verdes formando a marca do Instituto Federal.</desc>
+  <circle cx="31" cy="25" r="24" fill="#df171d"/>
+  <g fill="#2fa044">
+    <rect x="63" y="1" width="48" height="48" rx="7"/>
+    <rect x="119" y="1" width="40" height="48" rx="7"/>
+    <rect x="7" y="57" width="48" height="48" rx="7"/>
+    <rect x="63" y="57" width="48" height="48" rx="7"/>
+    <rect x="7" y="113" width="48" height="48" rx="7"/>
+    <rect x="63" y="113" width="48" height="48" rx="7"/>
+    <rect x="119" y="113" width="40" height="48" rx="7"/>
+    <rect x="7" y="169" width="48" height="25" rx="7"/>
+    <rect x="63" y="169" width="48" height="25" rx="7"/>
+  </g>
+</svg>

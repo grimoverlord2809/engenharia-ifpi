@@ -1,0 +1,23 @@
+{
+  "equipe": [
+    {
+      "nome": "Gabriel Henrique Soares Bezerra Pereira",
+      "rodada1": "Scrum Master",
+      "rodada2": "Product Owner",
+      "rodada3": "Representante dos Developers"
+    },
+    {
+      "nome": "Valdeney Sousa",
+      "rodada1": "Product Owner",
+      "rodada2": "Representante dos Developers",
+      "rodada3": "Scrum Master"
+    },
+    {
+      "nome": "JOSE EWERTON DA CRUZ DE ARAUJO SANTOS",
+      "rodada1": "Representante dos Developers",
+      "rodada2": "Scrum Master",
+      "rodada3": "Product Owner"
+    }
+  ],
+  "observacao": "O grupo tem 3 integrantes e as atividades são em trio. Em cada rodada, cada integrante assume um papel e os papéis giram na rodada seguinte, para que todos vivenciem Product Owner, Scrum Master e Developers. Nas atividades com rodada única, os papéis são informados no cabeçalho de cada aba."
+}
