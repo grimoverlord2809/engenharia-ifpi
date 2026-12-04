@@ -92,6 +92,10 @@
     state["member-1"] = "Gabriel Henrique Soares Bezerra Pereira";
     localStorage.setItem(storageKey, JSON.stringify(state));
   }
+  if (state["member-2"] === "Valdeney Sousa") {
+    state["member-2"] = "VALDENEY SOUSA AMARAL";
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  }
 
   memberIds.forEach((id) => {
     const savedName = state[id];

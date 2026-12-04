@@ -5,7 +5,7 @@ Projeto acadêmico de Engenharia de Software sobre Scrum e prototipação da Bib
 ## Desenvolvedores
 
 - Gabriel Henrique Soares Bezerra Pereira
-- Valdeney Sousa
+- VALDENEY SOUSA AMARAL
 - JOSE EWERTON DA CRUZ DE ARAUJO SANTOS
 
 ## Sobre o projeto
